@@ -19,18 +19,64 @@ document.addEventListener('keydown', event => {
   }
 });
 
-const slides = [...document.querySelectorAll('.slide')];
-if (slides.length) {
-  const controls = document.querySelector('.slide-controls');
-  let visible = 0;
-  controls.hidden = false;
-  controls.querySelectorAll('button').forEach(button => {
-    button.addEventListener('click', () => {
-      visible = (visible + Number(button.dataset.move) + slides.length) % slides.length;
-      slides.forEach((item, index) => item.hidden = index !== visible);
-      controls.querySelector('strong').textContent = String(visible + 1).padStart(2,'0');
-    });
+// Keep the links shared before the archive was split into pages.
+const startingPage = document.body.dataset.page;
+const oldLinks = { 'mmca':'museum', 'community':'game-huddlers', 'selected-work':'recent', 'town2':'seoul-game-town' };
+function legacyRoute() {
+  const key = location.hash.slice(1);
+  if (startingPage !== 'home' || !key) return;
+  const id = Object.hasOwn(oldLinks,key) ? oldLinks[key] : key;
+  if (id === 'awards') location.replace('/awards.html');
+  else if (['logitech','incheon','beaver','seoul-game-town','museum','namgang','anti-v','game-huddlers','game-aicon','dota','media','activity-map'].includes(id)) {
+    location.replace('/projects.html#' + id);
+  } else if (id !== key) document.getElementById(id)?.scrollIntoView();
+}
+legacyRoute();
+window.addEventListener('hashchange',legacyRoute);
+
+const mast = document.querySelector('.mast');
+let prev = window.scrollY;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (Math.abs(y-prev)<8 && y>90) return;
+  mast.classList.toggle('away', y > 108 && y > prev && !nav.classList.contains('open'));
+  prev = y;
+}, {passive:true});
+
+const preview = document.querySelector('.preview');
+const rows = [...document.querySelectorAll('.highlight, .piece a')];
+function showPicture(row) {
+  if (!row || !preview) return;
+  const origin = row.querySelector('img');
+  const pic = preview.querySelector('img');
+  if (pic.src !== origin.src) pic.src = origin.src;
+  pic.style.setProperty('--focus', origin.style.getPropertyValue('--focus') || '50%');
+  preview.querySelector('figcaption').textContent = origin.alt;
+}
+if (preview) {
+  rows.forEach(row => {
+    row.addEventListener('pointerenter', () => showPicture(row));
+    row.addEventListener('focus', () => showPicture(row));
   });
+  // Change the left-hand photo as a reader scrolls past each case.
+  const desktop = matchMedia('(min-width:761px)');
+  let ticking = false;
+  const syncPreview = () => {
+    ticking = false;
+    if (!desktop.matches) return;
+    let closest, gap = Infinity;
+    for (const row of rows) {
+      const box = row.getBoundingClientRect();
+      if (!box.height || box.bottom < 0 || box.top > innerHeight) continue;
+      const dist = Math.abs(box.top + box.height/2 - innerHeight * .37);
+      if (dist < gap) { closest=row; gap=dist; }
+    }
+    showPicture(closest);
+  };
+  window.addEventListener('scroll',()=>{
+    if (!ticking && desktop.matches) { ticking=true; requestAnimationFrame(syncPreview); }
+  }, {passive:true});
+  desktop.addEventListener('change',syncPreview);
 }
 
 const filters = document.querySelector('.filters');
@@ -43,6 +89,7 @@ if (filters) {
       card.hidden = filter !== 'all' && !card.dataset.category.split(' ').includes(filter);
       if (!card.hidden) count++;
     }
+    showPicture(items.find(item=>!item.hidden));
     choices.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
     document.querySelector('[data-filter-status]').textContent = '프로젝트 ' + count + '개';
   }
@@ -93,7 +140,7 @@ if (compose) {
       3
     ],
     "seoul-game-town": [
-      "서울게임타운 1·2",
+      "서울게임타운 1회와 2회",
       2
     ],
     "mmca": [
@@ -138,13 +185,13 @@ if (compose) {
     service.selectedIndex = ref[1];
     const indicator = compose.querySelector('.reference');
     indicator.hidden = false;
-    indicator.textContent = '참고 프로젝트 · ' + ref[0];
+    indicator.textContent = '참고 프로젝트  ' + ref[0];
   }
   function makeDraft() {
     const when = document.querySelector('#when').value.trim();
     const budget = document.querySelector('#budget').value.trim();
     const project = document.querySelector('#project').value.trim();
-    const subject = '[협업 문의] ' + (service.value || '프로젝트 상담') + (ref ? ' · ' + ref[0] : '');
+    const subject = '[협업 문의] ' + (service.value || '프로젝트 상담') + (ref ? ' / ' + ref[0] : '');
     const body = [
       '안녕하세요, 장은태 님.', '',
       ref ? '포트폴리오에서 ‘' + ref[0] + '’ 사례를 보고 연락드립니다.' : '포트폴리오를 보고 협업을 문의드립니다.',
