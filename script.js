@@ -79,30 +79,70 @@ if (preview) {
   desktop.addEventListener('change',syncPreview);
 }
 
-const filters = document.querySelector('.filters');
-if (filters) {
-  const items = [...document.querySelectorAll('.piece')];
-  const choices = [...filters.querySelectorAll('button')];
-  function filterBy(filter) {
-    let count = 0;
-    for (const card of items) {
-      card.hidden = filter !== 'all' && !card.dataset.category.split(' ').includes(filter);
-      if (!card.hidden) count++;
+const archive = document.querySelector('.catalog .year-group')?.closest('.catalog');
+if (archive) {
+  const groups = [...archive.querySelectorAll('.year-group')];
+  const periods = [...archive.querySelectorAll('[data-period]')];
+  const topics = [...archive.querySelectorAll('[data-filter]')];
+  const status = archive.querySelector('[data-filter-status]');
+  const empty = archive.querySelector('.archive-empty');
+  const params = new URLSearchParams(location.search);
+  let year = periods.find(b => b.dataset.period === params.get('year'))?.dataset.period || 'all';
+  let category = topics.find(b => b.dataset.filter === params.get('category'))?.dataset.filter || 'all';
+  function renderArchive() {
+    // Each project can have an entry per active year. Only count its detail page once overall.
+    const unique = new Set();
+    let first;
+    for (const group of groups) {
+      const inYear = year === 'all' || year === group.dataset.year;
+      let count = 0;
+      for (const piece of group.querySelectorAll('.piece')) {
+        piece.hidden = !inYear || (category !== 'all' && !piece.dataset.category.split(' ').includes(category));
+        if (piece.hidden) continue;
+        first ||= piece;
+        count++;
+        unique.add(piece.querySelector('a').href);
+      }
+      group.hidden = !count;
+      group.querySelector('.year-heading span').textContent = count + '개';
     }
-    showPicture(items.find(item=>!item.hidden));
-    choices.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
-    document.querySelector('[data-filter-status]').textContent = '프로젝트 ' + count + '개';
+    preview.hidden = !first;
+    empty.hidden = !!first;
+    showPicture(first);
+    periods.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.period === year)));
+    topics.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === category)));
+    status.textContent = (year === 'all' ? '전체 연도' : year + '년') + ' 프로젝트 ' + unique.size + '개';
   }
-  filters.hidden = false;
-  choices.forEach(b => b.addEventListener('click', () => filterBy(b.dataset.filter)));
+  function choose(nextYear, nextCategory, hash = '') {
+    year = nextYear;
+    category = nextCategory;
+    const url = new URL(location.href);
+    for (const [key, value] of [['year', year], ['category', category]]) {
+      if (value === 'all') url.searchParams.delete(key);
+      else url.searchParams.set(key, value);
+    }
+    url.hash = hash;
+    history.replaceState(history.state, '', url);
+    renderArchive();
+    if (!hash && archive.getBoundingClientRect().top < 0) archive.scrollIntoView({block:'start'});
+  }
+  archive.querySelectorAll('.filters').forEach(group => group.hidden = false);
+  periods.forEach(b => b.addEventListener('click', () => choose(b.dataset.period,category)));
+  topics.forEach(b => b.addEventListener('click', () => choose(year,b.dataset.filter)));
+  empty.querySelector('button').addEventListener('click', () => {
+    choose('all','all');
+    periods[0].focus({preventScroll:true});
+  });
+  renderArchive();
   function revealHash() {
-    const aliases = { 'mmca':'museum', 'community':'game-huddlers', 'selected-work':'recent', 'town2':'seoul-game-town' };
     const id = location.hash.slice(1);
-    const target = document.getElementById(Object.hasOwn(aliases, id) ? aliases[id] : id);
+    const target = document.getElementById(Object.hasOwn(oldLinks, id) ? oldLinks[id] : id);
     if (!target) return;
     let reposition = id !== target.id;
-    if (target.matches('.piece[hidden]')) { filterBy('all'); reposition = true; }
-    if (target.matches('details')) { target.open = true; reposition = true; }
+    if (target.closest('.year-group[hidden],.piece[hidden]')) {
+      choose('all','all',target.id);
+      reposition = true;
+    }
     if (reposition) target.scrollIntoView({ block:'start' });
   }
   revealHash();

@@ -40,8 +40,8 @@ img{max-width:100%;height:auto;display:block}
 .orbit{display:grid;place-items:center}
 .sculpture{width:78%;position:relative;aspect-ratio:1;display:block;cursor:pointer}
 .sculpture:disabled{cursor:default}
-.sculpture svg,.sculpture canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.sculpture.ready svg{display:none}
+.sculpture .still,.sculpture canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sculpture.ready .still{display:none}
 .hero h1,.page-head h1{font-size:min(9.02vw,101px);font-weight:715;letter-spacing:-.066em;line-height:.877;margin-left:-.048em}
 .hero h1 span{display:block;white-space:nowrap}
 .opening-copy{grid-column:2}
@@ -275,6 +275,6 @@ figcaption{margin-top:8px}
  .story-hero,.step,.chapter,.gallery,.page-head,.award-year{margin-block:28px}
  .step,.piece,.award-year li,.highlight,figure{break-inside:avoid}
  .hero{padding-block:32px}
- .sculpture svg{display:block!important}
+ .sculpture .still{display:block!important}
  .sculpture canvas{display:none}
 }

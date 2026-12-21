@@ -1,0 +1,52 @@
+/* Projects are grouped by the year of the work shown. */
+.catalog .filters{margin:0;gap:0 clamp(10px,1.2vw,18px)}
+.catalog .archive-dates{margin-top:14px;border-bottom:1px solid var(--rule);gap:0 clamp(14px,1.8vw,28px)}
+.archive-dates button{font-size:17px;font-variant-numeric:tabular-nums}
+.catalog .filters button{min-height:41px}
+.archive-note{font-size:14px;line-height:1.5;color:var(--muted);margin-top:12px}
+.archive-empty{padding-block:22px}
+.archive-empty button{min-height:44px;margin-top:8px}
+.catalog .preview{margin-top:22px}
+.catalog .preview img{max-height:36svh}
+.catalog img[src*="/logos-clean/"]{object-fit:contain;padding:10%;background:#f3f3f1}
+.year-group:not([hidden])~.year-group{margin-top:62px;border-top:2px solid var(--ink)}
+.year-heading{position:sticky;top:var(--bar);z-index:1;transition:top .22s;background:#fff;display:flex;align-items:baseline;gap:12px;padding:10px 0 13px;border-bottom:1px solid var(--rule);font-size:34px;line-height:1.12;letter-spacing:-.048em;font-variant-numeric:tabular-nums}
+.mast.away:not(:focus-within)+main .year-heading{top:0}
+.year-heading span{font-size:15px;letter-spacing:-.02em;font-weight:490;color:var(--muted)}
+.year-heading,.piece{scroll-margin-top:66px}
+.piece h3{font-size:22px;line-height:1.24;margin:5px 0 7px}
+.piece a:is(:hover,:focus-visible) h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.piece+.piece{border-top:0}
+.piece:not([hidden])~.piece{border-top:1px solid var(--rule)}
+.piece .meta span+span{font-variant-numeric:tabular-nums}
+@media(min-width:761px) and (max-width:980px) {
+  .catalog .filters button{min-height:35px}
+  .catalog .archive-topics{gap:0 12px}
+}
+@media(min-width:761px) and (max-height:660px) {
+  .catalog .preview{margin-top:12px}
+  .catalog .preview img{max-height:29svh}
+  .catalog .filters button{min-height:32px}
+  .catalog .archive-dates,.archive-note{margin-top:6px}
+}
+@media(max-width:760px) {
+  .catalog .rail{padding-top:0}
+  .catalog .reading{border-top:2px solid var(--ink)}
+  .catalog .archive-dates{margin-top:0;gap:0 22px}
+  .catalog .archive-topics{gap:0 12px}
+  .catalog .filters button{min-height:44px}
+  .archive-dates button{font-size:16px}
+  .archive-note{font-size:13px;margin:5px 0 22px}
+  .year-heading{font-size:27px;padding:11px 0 12px}
+  .year-heading span{font-size:14px}
+  .year-group:not([hidden])~.year-group{margin-top:36px}
+  .piece h3{font-size:18px;margin:3px 0 5px}
+  .piece img{width:100%}
+}
+@media(max-width:375px) {
+  .catalog .archive-topics{gap:0 8px;justify-content:space-between}
+  .catalog .archive-topics button{font-size:13px}
+}
+@media(max-height:460px),print {
+  .catalog .rail,.year-heading{position:static}
+}

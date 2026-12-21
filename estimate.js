@@ -22,6 +22,12 @@ function initEstimate(onChange) {
   const detail = document.querySelector('.contact-quote');
   const continueLink = estimator.querySelector('[data-to-contact]');
   const clearButtons = [...estimator.querySelectorAll('[data-clear]')];
+  const downloads = [...document.querySelectorAll('[data-download-quote]')];
+  const notices = [...document.querySelectorAll('.pdf-message')];
+  let generating = false;
+  function enableDownloads(selected) {
+    downloads.forEach(button => { button.disabled = generating || !selected; });
+  }
   const current = () => calculatePrice(inputs.map(el => ({
     checked: el.checked,
     price: Number(el.dataset.price),
@@ -34,6 +40,8 @@ function initEstimate(onChange) {
     estimator.classList.toggle('selected',active);
     output.textContent = active ? quote.formatted + '부터' : '항목을 선택하세요';
     startOver.disabled = !active;
+    enableDownloads(active);
+    notices.forEach(notice => notice.textContent = '');
     continueLink.textContent = active ? '이 견적으로 문의 ↓' : '협업 문의 ↓';
     detail.hidden = !active;
     document.querySelector('.no-quote').hidden = active;
@@ -60,6 +68,33 @@ function initEstimate(onChange) {
     onChange();
   }
   estimator.addEventListener('change', update);
+  for (const button of downloads) {
+    button.addEventListener('click', async () => {
+      const quote = current();
+      if (!quote || generating) return;
+      const label = button.querySelector('span');
+      const message = button.closest('.quote-box, .contact-quote').querySelector('.pdf-message');
+      const original = label.textContent;
+      message.textContent = '';
+      generating = true;
+      enableDownloads(true);
+      button.setAttribute('aria-busy', 'true');
+      label.textContent = '생성 중';
+      try {
+        await downloadEstimatePDF(quote);
+        if (current()?.lines.join() === quote.lines.join()) {
+          message.textContent = '견적서 다운로드를 시작했습니다.';
+        }
+      } catch {
+        message.textContent = 'PDF를 만들지 못했습니다. 다시 시도하거나 아래 문의 내용 복사를 이용해 주세요.';
+      } finally {
+        button.removeAttribute('aria-busy');
+        label.textContent = original;
+        generating = false;
+        enableDownloads(!!current());
+      }
+    });
+  }
   clearButtons.forEach(button => button.addEventListener('click', () => {
     const fieldset = button.closest('fieldset');
     fieldset.querySelectorAll('input').forEach(input => input.checked = false);

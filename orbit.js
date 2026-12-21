@@ -1,86 +1,152 @@
-// The two loops are a play button and its orbit. The SVG stays in place without canvas.
+// The home page and downloaded model share one mesh. The poster remains if WebGL is off.
 (() => {
-  const control = document.querySelector('.sculpture');
-  const canvas = control.querySelector('canvas');
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  const {PI, sin, cos, hypot} = Math;
+  const button = document.querySelector('.sculpture');
+  const canvas = button.querySelector('canvas');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const tau = 2 * PI;
-  const n = 240;
-  const radius = 7.5;
-  const circle = Array.from({length:n},(_,i)=>[138*cos(i*tau/n),138*sin(i*tau/n)]);
-  // Quadratic corners and straight tangents give the triangle a continuous surface.
-  const points = [[-66,-117],[132,0],[-66,117]];
-  const mix = (a,b,t) => a.map((x,i)=>x*(1-t)+b[i]*t);
-  const tri = [];
-  points.forEach((p,i)=>{
-    const q=points[(i+1)%3], r=points[(i+2)%3];
-    const a=mix(p,q,.19), b=mix(p,q,.81), c=mix(q,r,.19);
-    for(let k=0;k<48;k++) tri.push(mix(a,b,k/48));
-    for(let k=0;k<32;k++) tri.push(mix(mix(b,q,k/32),mix(q,c,k/32),k/32));
-  });
-  // Orthographic projection, with a soft strip light reflected along each tube.
-  function turn([x,y],tilt,angle) {
-    const v = y*cos(tilt);
-    return [x*cos(angle)-v*sin(angle),x*sin(angle)+v*cos(angle),y*sin(tilt)];
-  }
-  function draw(t) {
-    const lines = [];
-    function loop(curve,tilt,angle) {
-      const p = curve.map(pt=>turn(pt,tilt,angle));
-      p.forEach((a,i)=>{
-        const b=p[(i+1)%p.length];
-        lines.push({a,b,depth:(a[2]+b[2])*.5});
-      });
+  const gl = canvas.getContext('webgl', {alpha:true, antialias:true, powerPreference:'low-power'});
+  if (!gl) return;
+  const vert = `
+    attribute vec3 point,normal;
+    uniform vec3 angles;
+    uniform float travel, lift;
+    varying vec3 n, xyz;
+    vec3 rotateModel(vec3 v) {
+      vec3 s=sin(angles),c=cos(angles);
+      vec3 p=vec3(v.x*c.x+v.z*s.x,v.y,v.z*c.x-v.x*s.x);
+      vec3 q=vec3(p.x,p.y*c.y-p.z*s.y,p.z*c.y+p.y*s.y);
+      return vec3(q.x*c.z-q.y*s.z,q.x*s.z+q.y*c.z,q.z);
     }
-    loop(circle,1.18+.15*sin(t*.83),-.38+.43*sin(t*.64));
-    loop(tri,-.23+.34*sin(t*.89),.14*sin(t*.69));
-    lines.sort((a,b)=>a.depth-b.depth);
-    ctx.setTransform(canvas.width/310,0,0,canvas.height/310,canvas.width/2,canvas.height/2);
-    ctx.clearRect(-155,-155,310,310);
-    ctx.lineWidth=2*radius;
-    ctx.lineCap='round';
-    for(const {a,b,depth} of lines){
-      const dx=b[0]-a[0], dy=b[1]-a[1], len=hypot(dx,dy);
-      if(len<.01) continue;
-      const x=-dy/len, y=dx/len;
-      const light=-(.35*x+.88*y);
-      const spec=.5+light*.27;
-      const base=13+depth*.033;
-      const gray=v=>'rgb('+[v,v,v].join(',')+')';
-      const g=ctx.createLinearGradient(a[0]-x*radius,a[1]-y*radius,a[0]+x*radius,a[1]+y*radius);
-      g.addColorStop(0,gray(9));
-      g.addColorStop(spec-.18,gray(base+4));
-      g.addColorStop(spec,gray(base+17+Math.abs(light)*22));
-      g.addColorStop(spec+.17,gray(base+5));
-      g.addColorStop(1,gray(7));
-      ctx.strokeStyle=g;
-      ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
-    }
+    void main() {
+      xyz=rotateModel(point+vec3(0.,0.,travel));
+      n=rotateModel(normal);
+      gl_Position=vec4(xyz.xy*1.32+vec2(0.,lift),-xyz.z,1.-.14*xyz.z);
+    }`;
+  const frag = `
+    precision mediump float;
+    varying vec3 n,xyz;
+    uniform float material;
+    float strip(float v, float k){return exp(-k*v*v);}
+    void main() {
+      vec3 d=normalize(n);
+      float x=xyz.x, y=xyz.y, u=d.x, v=d.y, w=max(0.,d.z);
+      float lit=max(0.,dot(d,vec3(-.26,.83,.49)));
+      float spec=26.*pow(max(0.,1.-w),3.) + 120.*w*strip(v+.33*u-.58+.09*x+.09*y,37.)
+          +95.*w*strip(u-.7-.17*v+.07*y,100.) +27.*w*strip(v-.65*x+.25*y+.58,72.)
+          +68.*(.53+v*.45)*strip(u+.85,125.);
+      float g=13.+lit*19.+5.*v+14.*y-6.*x+spec+8.*w+18.*w*strip(u+.47-.27*y,35.);
+      vec3 rgb=vec3(g,g*1.01+1.,g*1.05+3.);
+      if(material>1.5) rgb=vec3(220.,63.,10.)*(lit*.54+.28+.18*y+.69*w)
+           +spec*vec3(.70,.9,.87)+vec3(25.,6.,2.);
+      else if(material>.5) rgb=vec3(8.,8.,10.)+4.*lit+.13*spec;
+      gl_FragColor=vec4(rgb/255.,1.);
+    }`;
+  function shader(type,src) {
+    const id=gl.createShader(type);
+    gl.shaderSource(id,src);
+    gl.compileShader(id);
+    if(!gl.getShaderParameter(id,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(id));
+    return id;
   }
-  let visible=true, enabled=!motion.matches, timer=0, elapsed=0, last=0;
+  // Read the uncompressed float3 and ushort accessors in this brand asset.
+  function prepare(bytes) {
+    const view=new DataView(bytes);
+    const length=view.getUint32(12,true);
+    const data=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,20,length)));
+    const program=gl.createProgram();
+    gl.attachShader(program,shader(gl.VERTEX_SHADER,vert));
+    gl.attachShader(program,shader(gl.FRAGMENT_SHADER,frag));
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error('WebGL');
+    gl.useProgram(program);
+    function upload(i) {
+      const buffer=gl.createBuffer(), acc=data.accessors[i];
+      const stream=data.bufferViews[acc.bufferView];
+      gl.bindBuffer(stream.target,buffer);
+      gl.bufferData(stream.target,new Uint8Array(bytes,28+length+stream.byteOffset,stream.byteLength),gl.STATIC_DRAW);
+      return buffer;
+    }
+    const parts=data.meshes.map(mesh=>{
+      const p=mesh.primitives[0];
+      return {point:upload(p.attributes.POSITION),normal:upload(p.attributes.NORMAL),
+        idx:upload(p.indices),count:data.accessors[p.indices].count,material:p.material};
+    });
+    const locations=['point','normal'].map(name=>gl.getAttribLocation(program,name));
+    const [angles,travel,material,lift]=['angles','travel','material','lift'].map(name=>gl.getUniformLocation(program,name));
+    gl.enable(gl.DEPTH_TEST);
+    gl.enable(gl.CULL_FACE);
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.clearColor(0,0,0,0);
+    return (time,dx,dy,press) => {
+      gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      gl.uniform3f(angles,-.45+.23*Math.sin(time*.71)+.48*dx,.26+.092*Math.sin(time*.92)+.29*dy,.15+.075*Math.sin(time*.62));
+      gl.uniform1f(lift,.022*Math.sin(time*1.02));
+      for (const part of parts) {
+        for (let j=0;j<2;j++) {
+          gl.bindBuffer(gl.ARRAY_BUFFER,j?part.normal:part.point);
+          gl.enableVertexAttribArray(locations[j]);
+          gl.vertexAttribPointer(locations[j],3,gl.FLOAT,false,0,0);
+        }
+        gl.uniform1f(material,part.material);
+        gl.uniform1f(travel,part.material===2?-.048*press:0);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,part.idx);
+        gl.drawElements(gl.TRIANGLES,part.count,gl.UNSIGNED_SHORT,0);
+      }
+    };
+  }
+  let playing=!motion.matches, visible=true, timer=0, time=0, prev=0, dx=0,dy=0,x=0,y=0,press=0,down=false,draw;
   function tick(now) {
-    if(!last || now-last>=32) {
-      if(last) elapsed+=Math.min(65,now-last);
-      draw(elapsed/1000);
-      last=now;
-    }
-    timer=requestAnimationFrame(tick);
+    timer=0;
+    if (prev && now-prev<30) { timer=requestAnimationFrame(tick); return; }
+    const dt=prev?Math.min(now-prev,48):32;
+    if(playing) time+=dt*.001;
+    const blend=motion.matches ? 1 : 1-Math.exp(-dt/115);
+    dx+=(x-dx)*blend;
+    dy+=(y-dy)*blend;
+    press+=(Number(down)-press)*.63;
+    draw(time,dx,dy,press);
+    prev=now;
+    if(playing || Math.abs(dx-x)+Math.abs(dy-y)+Math.abs(press-Number(down))>.002)
+      timer=requestAnimationFrame(tick);
+  }
+  function wake(){
+    if(!timer && visible && !document.hidden && draw) timer=requestAnimationFrame(tick);
   }
   function sync() {
     cancelAnimationFrame(timer);
-    last=0;
-    control.setAttribute('aria-label',enabled?'그래픽 일시 정지':'그래픽 재생');
-    control.title=control.getAttribute('aria-label');
-    if (enabled && visible && !document.hidden) timer=requestAnimationFrame(tick);
+    timer=prev=0;
+    const label=playing?'3D 심볼 일시 정지':'3D 심볼 재생';
+    button.setAttribute('aria-label',label);
+    button.title=label;
+    wake();
   }
-  draw(0);
-  control.classList.add('ready');
-  control.disabled=false;
-  control.addEventListener('click',()=>{ enabled=!enabled;sync(); });
-  motion.addEventListener('change',()=>{enabled=!motion.matches;sync();});
+  button.addEventListener('click',()=>{playing=!playing;sync();});
+  button.addEventListener('pointermove',event=>{
+    if(motion.matches || event.pointerType==='touch' || !playing)return;
+    const rect=button.getBoundingClientRect();
+    x=2*(event.clientX-rect.left)/rect.width-1;
+    y=2*(event.clientY-rect.top)/rect.height-1;
+    wake();
+  });
+  button.addEventListener('pointerdown',()=>{down=true;wake();});
+  for(const name of ['pointerup','pointerleave','pointercancel','blur']) {
+    button.addEventListener(name,()=>{down=false;if(name!=='pointerup')x=y=0;wake();});
+  }
+  motion.addEventListener('change',()=>{playing=!motion.matches;x=y=0;sync();});
   document.addEventListener('visibilitychange',sync);
-  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();}).observe(control);
-  sync();
+  if('IntersectionObserver' in window) new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();}).observe(button);
+  function still(){
+    draw=null;
+    cancelAnimationFrame(timer);
+    button.classList.remove('ready');
+    button.disabled=true;
+    button.setAttribute('aria-label','게임패드 방향키를 담은 game_digger22 심볼');
+  }
+  canvas.addEventListener('webglcontextlost',still);
+  fetch('/brand/game_digger22.glb').then(response=>response.arrayBuffer()).then(bytes=>{
+    draw=prepare(bytes);
+    draw(0,0,0,0);
+    button.classList.add('ready');
+    button.disabled=false;
+    sync();
+  }).catch(still);
 })();
