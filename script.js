@@ -283,13 +283,16 @@ document.addEventListener('DOMContentLoaded', function () {
         selectTimelineActivity = showActivity;
 
         activityButtons.forEach(function (button) {
-            ['mouseenter', 'focus', 'click'].forEach(function (eventName) {
-                button.addEventListener(eventName, function () {
-                    showActivity(button.dataset.activityKey);
-                    if (eventName === 'click' && window.matchMedia('(max-width: 850px)').matches) {
-                        timelineLink.scrollIntoView({block:'center'});
-                    }
-                });
+            const select = () => showActivity(button.dataset.activityKey);
+            button.addEventListener('pointermove', function (event) {
+                if (event.pointerType === 'mouse' && window.matchMedia('(min-width: 851px)').matches) select();
+            });
+            button.addEventListener('focus', select);
+            button.addEventListener('click', function () {
+                select();
+                if (window.matchMedia('(max-width: 850px)').matches) {
+                    timelineLink.scrollIntoView({ block: 'center' });
+                }
             });
         });
 

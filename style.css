@@ -538,3 +538,10 @@ html:has(.photo-viewer[open]) { overflow:hidden; }
   .site-header .nav-cta { padding-inline:11px; }
   .site-brand { gap:6px; }
 }
+
+/* Account for the section's own padding when following a direct link. */
+#recent { scroll-margin-top: calc(12px - clamp(80px, 9vw, 130px)); }
+#activity-map, #awards, #press { scroll-margin-top: -80px; }
+@media (max-width: 900px) {
+  #activity-map, #awards, #press { scroll-margin-top: -53px; }
+}
