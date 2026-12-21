@@ -43,41 +43,79 @@ window.addEventListener('scroll', () => {
   prev = y;
 }, {passive:true});
 
+// The same scene drives the desktop photo and the compact mobile chapter index.
 const preview = document.querySelector('.preview');
 const rows = [...document.querySelectorAll('.highlight, .piece a')];
+const sceneLinks = [...document.querySelectorAll('.scene-jumps a')];
+const wideView = matchMedia('(min-width:761px)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let activeScene;
 function showPicture(row) {
   if (!row || !preview) return;
+  if (sceneLinks.length && row !== activeScene) {
+    if (activeScene) activeScene.classList.remove('is-current');
+    activeScene = row;
+    row.classList.add('is-current');
+    sceneLinks.forEach(link => {
+      if (link.hash === '#' + row.id) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  if (!wideView.matches) return;
   const origin = row.querySelector('img');
   const pic = preview.querySelector('img');
-  if (pic.src !== origin.src) pic.src = origin.src;
+  if (pic.src !== origin.src) {
+    pic.src = origin.src;
+    if (sceneLinks.length && !reducedMotion.matches && pic.animate) {
+      pic.animate([{opacity: .64}, {opacity: 1}], {duration: 230, easing: 'ease-out'});
+    }
+  }
   pic.style.setProperty('--focus', origin.style.getPropertyValue('--focus') || '50%');
   preview.querySelector('figcaption').textContent = origin.alt;
 }
 if (preview) {
-  rows.forEach(row => {
-    row.addEventListener('pointerenter', () => showPicture(row));
-    row.addEventListener('focus', () => showPicture(row));
-  });
-  // Change the left-hand photo as a reader scrolls past each case.
-  const desktop = matchMedia('(min-width:761px)');
+  const isStory = sceneLinks.length > 0;
   let ticking = false;
   const syncPreview = () => {
     ticking = false;
-    if (!desktop.matches) return;
+    if (!wideView.matches && !isStory) return;
     let closest, gap = Infinity;
+    const focusLine = wideView.matches ? innerHeight * .37 : Math.min(330, innerHeight * .47);
     for (const row of rows) {
       const box = row.getBoundingClientRect();
       if (!box.height || box.bottom < 0 || box.top > innerHeight) continue;
-      const dist = Math.abs(box.top + box.height/2 - innerHeight * .37);
-      if (dist < gap) { closest=row; gap=dist; }
+      const dist = isStory
+        ? Math.max(box.top - focusLine, focusLine - box.bottom, 0)
+        : Math.abs(box.top + box.height / 2 - focusLine);
+      if (dist < gap) { closest = row; gap = dist; }
     }
     showPicture(closest);
   };
-  window.addEventListener('scroll',()=>{
-    if (!ticking && desktop.matches) { ticking=true; requestAnimationFrame(syncPreview); }
-  }, {passive:true});
-  desktop.addEventListener('change',syncPreview);
+  const schedulePreview = () => {
+    if (!ticking && (wideView.matches || isStory)) {
+      ticking = true;
+      requestAnimationFrame(syncPreview);
+    }
+  };
+  rows.forEach(row => {
+    row.addEventListener(isStory ? 'pointermove' : 'pointerenter', event => {
+      if (event.pointerType !== 'touch' && !ticking && (!isStory || row !== activeScene)) showPicture(row);
+    });
+    row.addEventListener('focus', () => showPicture(row));
+  });
+  window.addEventListener('scroll',schedulePreview,{passive:true});
+  wideView.addEventListener('change',syncPreview);
+  if (isStory) {
+    showPicture(document.getElementById(location.hash.slice(1))?.closest('.highlight') || rows[0]);
+    document.querySelector('.highlights').addEventListener('pointerleave', schedulePreview);
+    window.addEventListener('resize', schedulePreview);
+    window.addEventListener('pageshow', schedulePreview);
+    window.addEventListener('hashchange', schedulePreview);
+    document.fonts?.ready.then(schedulePreview);
+    syncPreview();
+  }
 }
+
 
 const archive = document.querySelector('.catalog .year-group')?.closest('.catalog');
 if (archive) {
