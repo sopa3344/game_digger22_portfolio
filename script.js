@@ -191,12 +191,15 @@ if (compose) {
     const when = document.querySelector('#when').value.trim();
     const budget = document.querySelector('#budget').value.trim();
     const project = document.querySelector('#project').value.trim();
-    const subject = '[협업 문의] ' + (service.value || '프로젝트 상담') + (ref ? ' / ' + ref[0] : '');
+    const quote = estimate.current();
+    const requested = quote?.services || service.value || '프로젝트 상담';
+    const subject = '[협업 문의] ' + requested + (ref ? ' / ' + ref[0] : '');
     const body = [
-      '안녕하세요, 장은태 님.', '',
+      '안녕하세요, game_digger22 담당자님.', '',
       ref ? '포트폴리오에서 ‘' + ref[0] + '’ 사례를 보고 연락드립니다.' : '포트폴리오를 보고 협업을 문의드립니다.',
-      '', '의뢰 분야  ' + (service.value || '협의 희망'),
-      '희망 일정  ' + (when || '협의 가능'), '예산  ' + (budget || '협의 가능'),
+      '', '의뢰 분야  ' + requested,
+      ...(quote ? ['', ...quote.lines, '예상 시작가  ' + quote.formatted + ' (세금과 실비 별도)', ''] : []),
+      '희망 일정  ' + (when || '협의 가능'), '희망 예산  ' + (budget || '협의 가능'),
       '', project || '구체적인 작업 범위와 진행 방식을 함께 논의하고 싶습니다.', '', '감사합니다.'
     ].join('\r\n');
     return { subject, body };
@@ -220,6 +223,7 @@ if (compose) {
       fallback.select();
     }
   }
+  const estimate = initEstimate(syncMail);
   compose.hidden = false;
   addrCopy.hidden = false;
   compose.querySelectorAll('select, input, textarea:not([readonly])').forEach(field => {
@@ -227,7 +231,7 @@ if (compose) {
     field.addEventListener('change', syncMail);
   });
   syncMail();
-  window.addEventListener('pageshow', syncMail);
+  window.addEventListener('pageshow', estimate.update);
   addrCopy.addEventListener('click', () => copyText(email, addrStatus, '이메일 주소를 복사했습니다.'));
   compose.querySelector('[data-copy-text]').addEventListener('click', () => {
     const draft = makeDraft();

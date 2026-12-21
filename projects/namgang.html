@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>진주남강 | 장은태 (game_digger22)</title>
+  <title>game_digger22 | 진주남강</title>
   <meta name="description" content="대회가 끝나면 다음 연습 상대는 어디서 찾을까요? 교류전 참가 신청과 결과 인증을 받는 디스코드 봇 ‘하모’와 웹 운영 도구를 시제품으로 완성했습니다. 두 화면을 연동해 참가자가 남긴 기록을 운영진이 한곳에서 확인하는 과정을 시연할 수 있게 됐습니다.">
   <link rel="canonical" href="https://game-digger22-portfolio.vercel.app/projects/namgang.html">
   <meta name="theme-color" content="#ffffff">
+  <meta property="og:site_name" content="game_digger22">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://game-digger22-portfolio.vercel.app/projects/namgang.html">
-  <meta property="og:title" content="진주남강 | 장은태 (game_digger22)">
+  <meta property="og:title" content="game_digger22 | 진주남강">
   <meta property="og:description" content="대회가 끝나면 다음 연습 상대는 어디서 찾을까요? 교류전 참가 신청과 결과 인증을 받는 디스코드 봇 ‘하모’와 웹 운영 도구를 시제품으로 완성했습니다. 두 화면을 연동해 참가자가 남긴 기록을 운영진이 한곳에서 확인하는 과정을 시연할 수 있게 됐습니다.">
   <meta property="og:image" content="https://game-digger22-portfolio.vercel.app/images/namgang-flow.svg">
   <meta property="og:image:alt" content="진주남강의 참가 신청, 경기 기록과 운영 보고 흐름도">
@@ -18,19 +19,22 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/experience.css">
   <script defer src="/script.js"></script>
+  <script defer src="/reader.js"></script>
 </head>
 <body data-page="projects">
   <a class="skip" href="#main">본문으로 건너뛰기</a>
   <header class="mast">
     <div class="bar">
-      <a class="brand" href="/#cover" aria-label="장은태 포트폴리오 홈" lang="en">Game<br>Digger<br>22</a>
+      <a class="brand" href="/#cover" aria-label="game_digger22 홈" lang="en">game_digger22</a>
       <nav id="nav" aria-label="주요 메뉴">
         <a href="/#about">소개</a>
         <a href="/projects.html" aria-current="page">프로젝트</a>
         <a href="/awards.html">수상</a>
         <a href="/#services">의뢰 분야</a>
         <a href="/#press">관련 기사</a>
+        <a href="/?work=namgang#estimate">예상 견적</a>
         <a class="top-cta" href="/?work=namgang#contact">협업 문의</a>
       </nav>
       <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기" hidden><span></span><span></span><span></span></button>
@@ -58,22 +62,25 @@
       </header>
       <div class="stats"><div><strong>57명</strong><span>사용자 조사 참여</span></div><div><strong>16명</strong><span>선수 경험이 있는 응답자</span></div><div><strong>14명</strong><span>교류전 준비에 불편을 겪은 선수 경험자</span></div></div>
       <div class="narrative">
-        <section class="step"><h2><span>01</span> 문제 발견</h2><div><p>지역 게이머 57명에게 대회가 끝난 뒤의 활동을 물었습니다. 선수 경험자 16명 중 14명이 경기를 정기적으로 잡을 창구가 부족하거나 팀원과 연습 상대가 흩어져 있다고 답했습니다.</p></div></section>
-        <section class="step"><h2><span>02</span> 해결 과정</h2><div><h3>선수는 익숙한 디스코드에서</h3><p>선수가 쓰던 채널 안에서 교류전 일정을 확인하고 참가를 신청한 뒤 경기 결과를 인증하도록 디스코드 봇 ‘하모’를 만들었습니다.</p>
-<h3>운영진은 웹에서 검수</h3><p>봇과 운영 화면을 연결했습니다. 운영진은 제출된 출석과 경기 결과를 확인하고, 검수한 기록을 기관에 제출할 월간 보고서로 정리할 수 있도록 설계했습니다.</p></div></section>
-        <section class="step"><h2><span>03</span> 실제 성과</h2><div><p>교류전 참가 신청과 결과 인증을 받는 디스코드 봇 ‘하모’와 웹 운영 도구를 시제품으로 완성했습니다. 두 화면을 연동해 참가자가 남긴 기록을 운영진이 한곳에서 확인하는 과정을 시연할 수 있게 됐습니다.</p></div></section>
-      </div>
-
+        <div class="case-rail">
+          <nav class="chapter-links" aria-label="프로젝트 목차"><a href="#problem"><span>01</span>문제 발견</a><a href="#process"><span>02</span>해결 과정</a><a href="#results"><span>03</span>실제 성과</a><div class="read-line" aria-hidden="true"></div></nav>
+          <div class="stage"></div>
+        </div>
+        <div class="chapters"><section class="step" id="problem"><h2><span>01</span> 문제 발견</h2><div><p>지역 게이머 57명에게 대회가 끝난 뒤의 활동을 물었습니다. 선수 경험자 16명 중 14명이 경기를 정기적으로 잡을 창구가 부족하거나 팀원과 연습 상대가 흩어져 있다고 답했습니다.</p></div><figure class="material result-material" data-step="0"><div class="reading-fact"><strong>16명 중 14명</strong><span>교류전 준비에 불편을 겪은 선수 경험자</span></div><figcaption>지역 게이머 57명에게 물었습니다. 이 중 선수 경험이 있는 응답자는 16명이었습니다.</figcaption></figure></section>
+<section class="step" id="process"><h2><span>02</span> 해결 과정</h2><div><h3>선수는 익숙한 디스코드에서</h3><p>선수가 쓰던 채널 안에서 교류전 일정을 확인하고 참가를 신청한 뒤 경기 결과를 인증하도록 디스코드 봇 ‘하모’를 만들었습니다.</p>
+<h3>운영진은 웹에서 검수</h3><p>봇과 운영 화면을 연결했습니다. 운영진은 제출된 출석과 경기 결과를 확인하고, 검수한 기록을 기관에 제출할 월간 보고서로 정리할 수 있도록 설계했습니다.</p></div><figure class="material diagram-material" data-step="1"><ol class="sequence"><li><span aria-hidden="true">01</span>일정 확인</li><li><span aria-hidden="true">02</span>참가 신청</li><li><span aria-hidden="true">03</span>결과 인증</li></ol><figcaption>선수는 평소 쓰던 디스코드 채널에서 봇 ‘하모’로 세 단계를 진행합니다.</figcaption></figure></section>
+<section class="step" id="results"><h2><span>03</span> 실제 성과</h2><div><p>교류전 참가 신청과 결과 인증을 받는 디스코드 봇 ‘하모’와 웹 운영 도구를 시제품으로 완성했습니다. 두 화면을 연동해 참가자가 남긴 기록을 운영진이 한곳에서 확인하는 과정을 시연할 수 있게 됐습니다.</p></div><figure class="material diagram-material" data-step="2"><ol class="sequence"><li><span aria-hidden="true">01</span>기록 접수</li><li><span aria-hidden="true">02</span>웹에서 검수</li><li><span aria-hidden="true">03</span>보고서 정리</li></ol><figcaption>디스코드에 남긴 기록을 운영진이 웹에서 확인하는 시제품을 완성했습니다.</figcaption></figure></section>
+</div></div>
       <div class="related"><span>이어지는 프로젝트</span><a href="/projects/game-huddlers.html">게임허들러즈 <svg class="icon " viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
     </article>
     <dialog class="viewer" aria-label="작업 사진 확대"><form method="dialog"><button type="submit" autofocus aria-label="닫기"><svg class="icon " viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></form><figure><img alt=""><figcaption></figcaption></figure></dialog>
-    <section class="case-contact" id="contact">
-      <div class="wrap"><h2>참가자와 운영진이 중복해서 입력하는 기록이 있나요?</h2><a class="btn solid" href="/?work=namgang#contact">비슷한 작업 문의 <svg class="icon " viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    <section class="case-contact case-end" id="contact">
+      <div class="wrap"><h2>참가자와 운영진이 중복해서 입력하는 기록이 있나요?</h2><div class="end-actions"><a class="btn solid" href="/?work=namgang#contact">비슷한 작업 문의 <svg class="icon " viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="text-link" href="/?work=namgang#estimate">예상 견적 계산하기 ↗</a></div></div>
     </section>
   </main>
   <footer>
     <div class="wrap foot">
-      <span>© 2026 장은태</span>
+      <span>© 2026 game_digger22</span>
       <a class="" href="https://www.instagram.com/game_digger22/" target="_blank" rel="noopener noreferrer">Instagram <svg class="icon " viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/sopa3344" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon " viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       <a href="#main">맨 위로 <svg class="icon north" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     </div>
