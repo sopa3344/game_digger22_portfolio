@@ -100,7 +100,7 @@ body[data-page="home"] .career .sculpture{width:clamp(145px,15vw,196px);min-widt
 .career-timeline{padding:0;list-style:none}
 .career-timeline li{border-bottom:1px solid var(--rule)}
 .career-timeline li:last-child{border:0}
-.career-timeline li>:is(a,div){display:grid;grid-template-columns:minmax(112px,19%) minmax(0,1fr);gap:16px;padding:21px 0}
+.career-timeline li>:is(a,div){display:grid;grid-template-columns:minmax(136px,19%) minmax(0,1fr);gap:16px;padding:21px 0}
 .career-timeline li:first-child>a{padding-top:0}
 .career-timeline li:last-child>a{padding-bottom:0}
 .term{font-size:14px;line-height:1.5;color:#62626a;letter-spacing:-.01em;font-weight:515;font-variant-numeric:tabular-nums;padding-top:3px}
@@ -118,7 +118,7 @@ body[data-page="home"] .career .sculpture{width:clamp(145px,15vw,196px);min-widt
 .case-grid a div>span{display:block;margin:18px 0 5px;color:#626268;font-weight:525;font-size:14px}
 .case-grid h3{display:flex;align-items:center;justify-content:space-between;font-size:clamp(21px,1.94vw,27px);letter-spacing:-.04em}
 .case-grid p{margin:10px 4px 0 0}
-.case-grid p strong{color:var(--ink);font-weight:680}
+.case-grid p strong{color:var(--ink);font-weight:680;white-space:nowrap}
 .story-copy p+p{margin-top:12px}
 .portfolio-notes{border:0}
 .storefront{margin:clamp(48px,6vw,90px) auto 48px}
@@ -129,7 +129,7 @@ body[data-page="home"] .career .sculpture{width:clamp(145px,15vw,196px);min-widt
  .profile-portrait{aspect-ratio:.94}
  .career{grid-template-columns:24fr 76fr;gap:5%}
  .marks a{font-size:13px}
- .career-timeline li>:is(a,div){grid-template-columns:minmax(102px,21%) 1fr;gap:10px}
+ .career-timeline li>:is(a,div){grid-template-columns:minmax(127px,21%) 1fr;gap:10px}
  .career-symbol a{font-size:13px}
  .logo-gstar{--w:73px}
  .logo-stove{--w:86px}
