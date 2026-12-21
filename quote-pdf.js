@@ -69,6 +69,11 @@ async function downloadEstimatePDF(quote) {
   rule(75, ink, 1);
   text('예상 견적서', L, 122, 28, 800);
   text('선택한 작업 ' + items.length + '건', R, 121, 11, 600, ink, true);
+  if (quote.pack) {
+    text(quote.pack.name, L, 149, 14, 700);
+    text(quote.schedule, L, 167, 10, 400, muted);
+    if (quote.pack.product === 'expo') items[0].scope += ' 인터뷰한 세 팀의 부스 링크와 QR 이미지 3종을 포함합니다.';
+  }
 
   const count = items.length;
   const head = 164 + (6 - count) * 5;

@@ -28,12 +28,29 @@ function initEstimate(onChange) {
   function enableDownloads(selected) {
     downloads.forEach(button => { button.disabled = generating || !selected; });
   }
-  const current = () => calculatePrice(inputs.map(el => ({
+  const products = [...document.querySelectorAll('[data-product]')].map(el => ({
+    ...el.dataset, keys: el.dataset.costs.split(' ')
+  }));
+  const current = () => {
+    const quote = calculatePrice(inputs.map(el => ({
     checked: el.checked,
     price: Number(el.dataset.price),
     label: el.dataset.label,
     service: el.closest('fieldset').dataset.title
-  })));
+    })));
+    if (!quote) return null;
+    const selection = inputs.filter(el => el.checked).map(el => el.value);
+    // A package has a single fixed scope. Never show its deadline for a custom quote.
+    const pack = products.find(p => p.keys.length === selection.length &&
+      p.keys.every(key => selection.includes(key)));
+    if (pack) {
+      quote.pack = pack;
+      quote.services = pack.name;
+      quote.schedule = pack.prep + ' ' + pack.days;
+      if (pack.product === 'expo') quote.lines.push('세 팀의 부스별 링크와 QR 이미지 3종 포함');
+    }
+    return quote;
+  };
   function refresh() {
     const quote = current();
     const active = !!quote;
@@ -44,6 +61,15 @@ function initEstimate(onChange) {
     notices.forEach(notice => notice.textContent = '');
     continueLink.textContent = active ? '이 견적으로 문의 ↓' : '협업 문의 ↓';
     detail.hidden = !active;
+    const packName = quote?.pack?.name;
+    const label = estimator.querySelector('[data-package-label]');
+    label.textContent = packName || '';
+    label.hidden = !packName;
+    detail.querySelector('[data-chosen]').textContent = packName || '선택한 작업';
+    const schedule = detail.querySelector('[data-schedule]');
+    schedule.hidden = !packName;
+    schedule.textContent = packName ? quote.schedule +
+      (quote.pack.product === 'expo' ? ' / 부스별 링크와 QR 3종 포함' : '') : '';
     document.querySelector('.no-quote').hidden = active;
     document.querySelector('[data-contact-total]').textContent = active ? '예상 시작가 ' + quote.formatted + ' (세금과 실비 별도)' : '';
     for (const clear of clearButtons) {
@@ -108,5 +134,11 @@ function initEstimate(onChange) {
     estimator.scrollIntoView({block:'start'});
   });
   refresh();
-  return {current,update};
+  function selectPackage(key) {
+    const pack = products.find(p => p.product === key);
+    if (!pack || !pack.keys.every(value => inputs.some(item => item.value === value))) return;
+    inputs.forEach(input => { input.checked = pack.keys.includes(input.value); });
+    update();
+  }
+  return {current,update,selectPackage};
 }

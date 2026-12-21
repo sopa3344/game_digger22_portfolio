@@ -287,7 +287,7 @@ if (compose) {
     ]
   };
   const selected = new URLSearchParams(location.search).get('work');
-  const ref = Object.hasOwn(projects, selected) ? projects[selected] : null;
+  let ref = Object.hasOwn(projects, selected) ? projects[selected] : null;
   const email = 'gamedigger3@gmail.com';
   const service = document.querySelector('#service');
   const copyStatus = compose.querySelector('.copy-status');
@@ -313,8 +313,9 @@ if (compose) {
       ref ? '포트폴리오에서 ‘' + ref[0] + '’ 사례를 보고 연락드립니다.' : '포트폴리오를 보고 협업을 문의드립니다.',
       '', '의뢰 분야  ' + requested,
       ...(quote ? ['', ...quote.lines, '예상 시작가  ' + quote.formatted + ' (세금과 실비 별도)', ''] : []),
+      ...(quote?.schedule ? ['안내받은 제작 기간  ' + quote.schedule] : []),
       '희망 일정  ' + (when || '협의 가능'), '희망 예산  ' + (budget || '협의 가능'),
-      '', project || '구체적인 작업 범위와 진행 방식을 함께 논의하고 싶습니다.', '', '감사합니다.'
+      '', project || (quote?.pack ? '위 패키지로 진행할 수 있는 일정과 최종 견적을 알려주세요.' : '구체적인 작업 범위와 진행 방식을 함께 논의하고 싶습니다.'), '', '감사합니다.'
     ].join('\r\n');
     return { subject, body };
   }
@@ -362,13 +363,18 @@ if (compose) {
   };
   const genericExample = '예) 5월에 서울에서 대학 게임 전시를 엽니다. 행사 운영과 웹 지도 제작을 맡기고 싶습니다.';
   const shortcut = compose.querySelector('.no-quote > a');
+  const guidance = document.querySelector('[data-guidance]');
+  const defaultGuidance = guidance.cloneNode(true);
   function syncScope() {
     const fields = [...document.querySelectorAll('#price-choices fieldset')];
     const picked = fields.filter(field => field.querySelector('input:checked'));
     const topic = picked.length === 1 ? picked[0].dataset.domain : service.selectedOptions[0]?.dataset.offer;
     const sameCase = ref && fields[ref[1] - 1].dataset.domain === topic;
-    question.placeholder = picked.length > 1 ? genericExample :
-      (sameCase && projectExamples[selected]) || examples[topic] || genericExample;
+    const pack = estimate.current()?.pack;
+    question.placeholder = pack?.example || (picked.length > 1 ? genericExample :
+      (sameCase && projectExamples[selected]) || examples[topic] || genericExample);
+    if (pack) guidance.textContent = pack.hint;
+    else if (!guidance.querySelector('strong')) guidance.replaceChildren(...defaultGuidance.cloneNode(true).childNodes);
     shortcut.href = topic ? '#scope-' + topic : '#estimate';
     for (const link of offers) {
       if (!link.dataset.original) link.dataset.original = link.textContent;
@@ -385,6 +391,17 @@ if (compose) {
     });
   }
   const estimate = initEstimate(syncMail);
+  document.addEventListener('packagechosen', event => {
+    if (ref) {
+      ref = null;
+      compose.querySelector('.reference').hidden = true;
+      const clean = new URL(location.href);
+      clean.searchParams.delete('work');
+      history.replaceState(history.state, '', clean);
+    }
+    service.selectedIndex = 0;
+    estimate.selectPackage(event.detail);
+  });
 
   compose.hidden = false;
   addrCopy.hidden = false;
