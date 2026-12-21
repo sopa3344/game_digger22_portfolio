@@ -309,7 +309,7 @@ if (compose) {
     const requested = quote?.services || service.value || '프로젝트 상담';
     const subject = '[협업 문의] ' + requested + (ref ? ' / ' + ref[0] : '');
     const body = [
-      '안녕하세요, game_digger22 담당자님.', '',
+      '안녕하세요, game_digger22님.', '',
       ref ? '포트폴리오에서 ‘' + ref[0] + '’ 사례를 보고 연락드립니다.' : '포트폴리오를 보고 협업을 문의드립니다.',
       '', '의뢰 분야  ' + requested,
       ...(quote ? ['', ...quote.lines, '예상 시작가  ' + quote.formatted + ' (세금과 실비 별도)', ''] : []),
@@ -319,6 +319,7 @@ if (compose) {
     return { subject, body };
   }
   function syncMail() {
+    syncScope();
     const draft = makeDraft();
     mail.href = 'mailto:' + email + '?subject=' + encodeURIComponent(draft.subject) + '&body=' + encodeURIComponent(draft.body);
     copyStatus.textContent = '';
@@ -337,7 +338,47 @@ if (compose) {
       fallback.select();
     }
   }
+  const question = document.querySelector('#project');
+  const offers = [...document.querySelectorAll('[data-inquiry]')];
+  const examples = {
+    game: '예) 신제품 팝업에서 방문객이 마우스의 새 버튼을 직접 써보는 30초 게임이 필요합니다.',
+    show: '예) 대학 게임 동아리 10팀이 참가합니다. 부스 배치와 안내문 작성, 행사 당일 운영을 맡기고 싶습니다.',
+    web: '예) 관람객이 휴대폰으로 게임을 검색하고 부스 위치를 찾는 전시 지도가 필요합니다.',
+    film: '예) 행사장에서 개발팀 세 곳을 인터뷰하고 팀별로 릴스를 한 편씩 만들고 싶습니다.'
+  };
+  const projectExamples = {
+    mmca: '예) 전시가 끝나면 관람객이 글과 사진을 남기고, 담당자는 전시와 부서별로 의견을 모아 보고 싶습니다.',
+    namgang: '예) 대회 운영진이 참가 신청과 경기 결과를 한 화면에서 확인하고 싶습니다.',
+    'anti-v': '예) 게임 전시를 앞두고 있습니다. 처음 플레이하는 관람객이 해볼 데모 구간을 함께 정하고 싶습니다.',
+    dota: '예) 결승전 단체 관람 행사를 준비하고 있습니다. 경기 사이에 팬들이 함께 즐길 프로그램이 필요합니다.',
+    'game-aicon': '예) 개발팀이 퍼블리셔에게 게임을 시연하는 쇼케이스를 준비하고 있습니다. 현장 운영을 맡기고 싶습니다.'
+  };
+  const genericExample = '예) 5월에 서울에서 대학 게임 전시를 엽니다. 행사 운영과 웹 지도 제작을 맡기고 싶습니다.';
+  const shortcut = compose.querySelector('.no-quote > a');
+  function syncScope() {
+    const fields = [...document.querySelectorAll('#price-choices fieldset')];
+    const picked = fields.filter(field => field.querySelector('input:checked'));
+    const topic = picked.length === 1 ? picked[0].dataset.domain : service.selectedOptions[0]?.dataset.offer;
+    const sameCase = ref && fields[ref[1] - 1].dataset.domain === topic;
+    question.placeholder = picked.length > 1 ? genericExample :
+      (sameCase && projectExamples[selected]) || examples[topic] || genericExample;
+    shortcut.href = topic ? '#scope-' + topic : '#estimate';
+    for (const link of offers) {
+      if (!link.dataset.original) link.dataset.original = link.textContent;
+      link.textContent = picked.length ? '선택한 견적으로 문의 ↓' : link.dataset.original;
+    }
+  }
+  for (const link of offers) {
+    link.addEventListener('click', () => {
+      if (estimate.current()) return;
+      const option = [...service.options].find(opt => opt.dataset.offer === link.dataset.inquiry);
+      if (!option) return;
+      service.selectedIndex = option.index;
+      syncMail();
+    });
+  }
   const estimate = initEstimate(syncMail);
+
   compose.hidden = false;
   addrCopy.hidden = false;
   compose.querySelectorAll('select, input, textarea:not([readonly])').forEach(field => {
