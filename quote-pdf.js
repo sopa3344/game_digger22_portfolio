@@ -8,7 +8,9 @@ async function downloadEstimatePDF(quote) {
     const description = input.closest('.option').querySelector('.scope-text');
     descriptions.set(input.dataset.label, description.textContent.trim());
   }
-  const items = quote.parts.map(({ name, amount }) => ({ name, amount, scope: descriptions.get(name) }));
+  const items = quote.parts.map(({ name, amount, included }) => ({
+    name, amount, scope: descriptions.get(name) + (included ? ' ' + included + '.' : '')
+  }));
   const terms = [...document.querySelectorAll('#estimate .terms p')].map(p => p.textContent.trim());
   const date = new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
@@ -72,8 +74,8 @@ async function downloadEstimatePDF(quote) {
   if (quote.pack) {
     text(quote.pack.name, L, 149, 14, 700);
     text(quote.schedule, L, 167, 10, 400, muted);
-    if (quote.pack.product === 'expo') items[0].scope += ' 인터뷰한 세 팀의 부스 링크와 QR 이미지 3종을 포함합니다.';
   }
+  if (quote.bonus && !quote.pack) terms.unshift('추가 작업을 포함한 제작 기간은 별도로 협의합니다.');
 
   const count = items.length;
   const head = 164 + (6 - count) * 5;

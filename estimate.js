@@ -47,7 +47,14 @@ function initEstimate(onChange) {
       quote.pack = pack;
       quote.services = pack.name;
       quote.schedule = pack.prep + ' ' + pack.days;
-      if (pack.product === 'expo') quote.lines.push('세 팀의 부스별 링크와 QR 이미지 3종 포함');
+    }
+    // Keep the bundled links when another service is added to the exhibition.
+    const expo = products.find(p => p.product === 'expo');
+    if (expo && expo.keys.every(key => selection.includes(key))) {
+      quote.bonus = '인터뷰한 세 팀의 부스별 링크와 QR 이미지 3종 포함';
+      quote.parts[selection.indexOf('map')].included = quote.bonus;
+      quote.lines.push(quote.bonus);
+      if (!pack) quote.lines.push('추가 작업을 포함한 일정은 별도 협의');
     }
     return quote;
   };
@@ -67,9 +74,9 @@ function initEstimate(onChange) {
     label.hidden = !packName;
     detail.querySelector('[data-chosen]').textContent = packName || '선택한 작업';
     const schedule = detail.querySelector('[data-schedule]');
-    schedule.hidden = !packName;
-    schedule.textContent = packName ? quote.schedule +
-      (quote.pack.product === 'expo' ? ' / 부스별 링크와 QR 3종 포함' : '') : '';
+    schedule.hidden = !packName && !quote?.bonus;
+    schedule.textContent = [quote?.schedule, quote?.bonus,
+      !packName && quote?.bonus && '추가 작업을 포함한 일정은 별도 협의'].filter(Boolean).join(' / ');
     document.querySelector('.no-quote').hidden = active;
     document.querySelector('[data-contact-total]').textContent = active ? '예상 시작가 ' + quote.formatted + ' (세금과 실비 별도)' : '';
     for (const clear of clearButtons) {
