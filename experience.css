@@ -262,7 +262,7 @@
 .show-work .preview{margin-top:8px}
 .show-work .preview img{aspect-ratio:1.18;max-height:46svh}
 .show-work .preview figcaption{margin-top:10px;max-width:34ch}
-.show-work .highlight{position:relative;scroll-margin-top:max(0px,37svh - var(--bar) - 150px)}
+.show-work .highlight{position:relative}
 .show-work .highlight+.highlight{margin:0;padding-top:0}
 .show-work .highlight>div{padding:clamp(30px,5svh,58px) 0}
 .show-work .highlight:first-child>div{padding-top:2px}
@@ -289,7 +289,7 @@
  .show-work .rail h2{font-size:20px}
  .scene-jumps{margin-top:12px}
  .scene-jumps a{min-height:41px}
- .show-work .highlight{scroll-margin-top:100px}
+ .show-work .highlight{scroll-margin-top:85px}
  .show-work .highlight+.highlight{border:0}
  .show-work .highlight img{margin:0;object-position:50% var(--focus,50%);aspect-ratio:1.5;max-height:360px}
  .show-work .highlight>div,.show-work .highlight:first-child>div{padding:16px 0 42px}

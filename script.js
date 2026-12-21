@@ -49,7 +49,7 @@ const rows = [...document.querySelectorAll('.highlight, .piece a')];
 const sceneLinks = [...document.querySelectorAll('.scene-jumps a')];
 const wideView = matchMedia('(min-width:761px)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let activeScene;
+let activeScene, pendingScene;
 function showPicture(row) {
   if (!row || !preview) return;
   if (sceneLinks.length && row !== activeScene) {
@@ -64,12 +64,27 @@ function showPicture(row) {
   if (!wideView.matches) return;
   const origin = row.querySelector('img');
   const pic = preview.querySelector('img');
-  if (pic.src !== origin.src) {
-    pic.src = origin.src;
-    if (sceneLinks.length && !reducedMotion.matches && pic.animate) {
-      pic.animate([{opacity: .64}, {opacity: 1}], {duration: 230, easing: 'ease-out'});
-    }
+  if (sceneLinks.length) {
+    if (pic.src === origin.src || pendingScene === row) return;
+    pendingScene = row;
+    origin.loading = 'eager';
+    const present = () => {
+      if (pendingScene === row) pendingScene = null;
+      if (row !== activeScene || !wideView.matches || !origin.naturalWidth) return;
+      const next = origin.cloneNode();
+      next.alt = '';
+      next.decoding = 'sync';
+      preview.querySelector('img').replaceWith(next);
+      preview.querySelector('figcaption').textContent = origin.alt;
+      if (!reducedMotion.matches && next.animate) {
+        next.animate([{opacity: .65}, {opacity: 1}], {duration: 220, easing: 'ease-out'});
+      }
+    };
+    if (origin.complete) present();
+    else origin.addEventListener('load', present, {once:true});
+    return;
   }
+  if (pic.src !== origin.src) pic.src = origin.src;
   pic.style.setProperty('--focus', origin.style.getPropertyValue('--focus') || '50%');
   preview.querySelector('figcaption').textContent = origin.alt;
 }
@@ -80,7 +95,8 @@ if (preview) {
     ticking = false;
     if (!wideView.matches && !isStory) return;
     let closest, gap = Infinity;
-    const focusLine = wideView.matches ? innerHeight * .37 : Math.min(330, innerHeight * .47);
+    const focusLine = !isStory ? innerHeight * .37 :
+      wideView.matches ? Math.min(253, innerHeight * .37) : Math.min(330, innerHeight * .47);
     for (const row of rows) {
       const box = row.getBoundingClientRect();
       if (!box.height || box.bottom < 0 || box.top > innerHeight) continue;
@@ -106,11 +122,31 @@ if (preview) {
   window.addEventListener('scroll',schedulePreview,{passive:true});
   wideView.addEventListener('change',syncPreview);
   if (isStory) {
+    // Warm up photos as the story approaches; phones use the inline photos.
+    if ('IntersectionObserver' in window) {
+      const nearby = new IntersectionObserver(entries => {
+        if (!wideView.matches) return;
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.querySelector('img').loading = 'eager';
+          nearby.unobserve(entry.target);
+        }
+      }, {rootMargin: '600px 0px'});
+      rows.forEach(row => nearby.observe(row));
+    }
+    const alignChapter = () => {
+      if (location.hash.startsWith('#scene-')) {
+        prev = window.scrollY;
+        mast.classList.remove('away');
+      }
+      schedulePreview();
+    };
     showPicture(document.getElementById(location.hash.slice(1))?.closest('.highlight') || rows[0]);
     document.querySelector('.highlights').addEventListener('pointerleave', schedulePreview);
+    sceneLinks.forEach(link => link.addEventListener('click', () => requestAnimationFrame(alignChapter)));
     window.addEventListener('resize', schedulePreview);
-    window.addEventListener('pageshow', schedulePreview);
-    window.addEventListener('hashchange', schedulePreview);
+    window.addEventListener('pageshow', alignChapter);
+    window.addEventListener('hashchange', alignChapter);
     document.fonts?.ready.then(schedulePreview);
     syncPreview();
   }
