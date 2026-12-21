@@ -1,4 +1,24 @@
 document.addEventListener('DOMContentLoaded', function () {
+    const viewer = document.querySelector('.photo-viewer');
+    if (viewer) {
+        const image = viewer.querySelector('img');
+        const caption = viewer.querySelector('figcaption');
+        function openImage(source) {
+            image.src = source.src;
+            image.alt = caption.textContent = source.alt;
+            viewer.showModal();
+        }
+        document.querySelectorAll('.work-photo, [data-photo-open]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                const source = button.querySelector('img') || document.querySelector('.photo-' + button.dataset.photoOpen + ' img');
+                if (source) openImage(source);
+            });
+        });
+        viewer.addEventListener('click', function (event) {
+            if (event.target === viewer) viewer.close();
+        });
+    }
+
     const header = document.querySelector('[data-site-header]');
     function updateHeader() {
         if (header) header.classList.toggle('is-condensed', window.scrollY > 16);
@@ -8,6 +28,32 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const timeline = document.querySelector('[data-activity-timeline]');
     const activityData = {
+        namgang: {
+            year: '2026',
+            category: 'ESPORTS',
+            title: '진주남강',
+            role: '사용자 조사 · 사업 기획 · 시제품 개발',
+            metric: '대상',
+            metricLabel: '경남 e스포츠 창업 경진대회 키움',
+            summary: '지역 팀이 대회 이후에도 교류전을 이어갈 수 있도록 참가 신청과 경기 결과 인증을 받는 디스코드 봇과 운영진용 웹 도구를 만들었습니다.',
+            image: 'images/gallery/jinju-namgang-award.webp',
+            alt: '경남 e스포츠 창업 경진대회 대상 수상판',
+            target: '#namgang',
+            action: '진주남강 기획 과정 보기'
+        },
+        beaver: {
+            year: '2026',
+            category: 'BEAVER FRIENDS',
+            title: '비버롹스 2026',
+            role: '전시맵 기획·개발 · 인터뷰 촬영·편집',
+            metric: '100개',
+            metricLabel: '두 전시관의 게임을 지도 한 장에',
+            summary: '창작자 여섯 팀을 인터뷰하고 관람객이 관심 가는 게임을 찾아 직접 코스를 짜고 공유하는 웹 지도를 개발했습니다.',
+            image: 'images/gallery/beaver-friends-2026.webp',
+            alt: '비버롹스 2026 비버 프렌즈 출입증',
+            target: '#beaver',
+            action: '전시맵과 릴스 보기'
+        },
         anti: {
             year: '2024—현재',
             category: 'GAME STUDIO',
@@ -27,20 +73,22 @@ document.addEventListener('DOMContentLoaded', function () {
             target: 'https://youtu.be/nxKyHyCmoQI?si=X5nl69MnRYazcXUD'
         },
         huddlers: {
-            year: '2025—현재',
+            year: '2024—현재',
             category: 'COMMUNITY',
-            title: 'Game Huddlers',
-            role: '커뮤니티 설립·운영',
-            metric: '300명',
-            metricLabel: '게임 개발자 커뮤니티 멤버',
-            summary: '한 번의 만남이 계속 이어지도록 게임 개발자 Discord 커뮤니티를 만들었습니다. 유타대학교와 협업해 연 3회 오프라인 행사를 운영합니다.',
-            image: 'images/gallery/game-huddlers-people.jpg',
-            alt: '장은태가 참여한 Game Huddlers 유타대학교 행사 현장',
+            title: '게임허들러즈',
+            role: '커뮤니티 운영 · 전시 기획 총괄 · 웹 개발',
+            metric: '20편',
+            metricLabel: '제1회 인천 대학연합 인디게임 전시회',
+            summary: '대학 게임 개발팀을 디스코드와 오프라인 밋업에서 만나고, 이들이 만든 게임을 관람객과 함께 플레이할 수 있도록 인천대에서 전시를 열었습니다.',
+            image: 'images/gallery/incheon-game-expo.webp',
+            alt: '인천대 전시 현장',
             images: [
+                { src: 'images/gallery/incheon-game-expo.webp', alt: '게임허들러즈 운영진과 전시 웹사이트' },
                 { src: 'images/gallery/game-huddlers-people.jpg', alt: '장은태가 참여한 Game Huddlers 유타대학교 행사 현장' },
                 { src: 'images/gallery/game-huddlers-utah-stage.jpg', alt: 'Game Huddlers와 유타대학교 협업 행사 무대' }
             ],
-            target: 'https://discord.gg/jK9aqhKdnC'
+            target: '#incheon',
+            action: '인천 전시 보기'
         },
         logitech: {
             year: '2026',
@@ -49,7 +97,7 @@ document.addEventListener('DOMContentLoaded', function () {
             role: '기획·개발·부스 운영',
             metric: '800+',
             metricLabel: '현장 체험 게임 플레이',
-            summary: 'MX Master 4의 Actions Ring을 자연스럽게 이해하도록 30초 체험 게임을 직접 기획·개발했습니다. 게임의 언어로 제품 기능을 참여 가능한 경험으로 번역했습니다.',
+            summary: '마우스의 새 기능을 손으로 익힐 수 있도록 MX Master 4의 Actions Ring을 쓰는 30초 게임을 개발했습니다. UNITE Seoul 부스에서 800회 이상 플레이됐습니다.',
             image: 'images/gallery/logitech-unite-presenter.webp',
             alt: 'Logitech × UNITE Seoul 현장에서 MX 제품을 소개하는 장은태',
             images: [
@@ -93,21 +141,24 @@ document.addEventListener('DOMContentLoaded', function () {
             target: 'https://www.gameaicon.com'
         },
         mmca: {
-            year: '2026—현재',
+            year: '2026',
             category: 'CULTURE',
-            title: 'MMCA Advisory Panel',
-            role: '국립현대미술관 고객자문단 13기',
-            metric: '13TH',
-            metricLabel: '국립현대미술관 고객자문단',
-            summary: '《데이미언 허스트》와 《방혜자》 전시의 이동, 안내, 몰입과 쾌적도를 분석했습니다. 게임에서 익힌 경험 설계를 관람객과 미술관으로 확장해 개선안을 제안했습니다.',
-            image: 'images/gallery/mmca.png',
-            alt: '장은태가 참여한 국립현대미술관 고객자문단 단체 사진',
+            title: '국립현대미술관',
+            role: '고객자문단 제13기 · 전시 리뷰 채널 개발 · 굿즈 제작',
+            metric: '감사증',
+            metricLabel: '자문단 의견 수렴 채널 구축',
+            summary: '전시를 모니터링한 자문단의 의견을 모아 담당자가 확인할 수 있도록 했습니다. 네 미술관의 건물과 전시명을 담은 스티커와 메모지도 만들었습니다.',
+            image: 'images/gallery/mmca-goods.webp',
+            alt: '네 미술관의 전시 기록을 담은 굿즈',
             images: [
+                { src: 'images/gallery/mmca-goods.webp', alt: '국립현대미술관 굿즈' },
+                { src: 'images/gallery/mmca-certificate.webp', alt: '국립현대미술관 감사증과 수료증' },
                 { src: 'images/gallery/mmca.png', alt: '장은태가 참여한 국립현대미술관 고객자문단 단체 사진' },
                 { src: 'images/gallery/mmca_advisory_session.jpg', alt: '국립현대미술관 고객자문단 활동 발표 현장' },
                 { src: 'images/gallery/mmca_presentation.png', alt: '국립현대미술관 고객자문단 제안 발표' }
             ],
-            target: 'https://www.mmca.go.kr/'
+            target: '#museum',
+            action: '굿즈와 감사증 보기'
         },
         dota: {
             year: '2025—현재',
@@ -198,12 +249,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (selectedActivityKey !== key) return;
                 activityImageIndex = (activityImageIndex + 1) % images.length;
                 setTimelineImage(images[activityImageIndex], true);
-            }, 1500);
+            }, 4200);
         }
 
         function showActivity(key) {
             const activity = activityData[key];
-            if (!activity) return;
+            if (!activity || selectedActivityKey === key) return;
             selectedActivityKey = key;
             window.clearInterval(activityImageTimer);
             activityButtons.forEach(function (button) {
@@ -223,6 +274,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 timelineRole.textContent = activity.role;
                 timelineSummary.textContent = activity.summary;
                 timelineLink.href = activity.target;
+                const internal = activity.target.startsWith('#');
+                timelineLink.target = internal ? '_self' : '_blank';
+                timelineLink.querySelector('[data-timeline-action]').textContent = activity.action || (key === 'logitech' ? '체험 게임 보기' : '관련 기록 보기');
                 timeline.classList.remove('is-changing');
             }, 110);
         }
@@ -232,6 +286,9 @@ document.addEventListener('DOMContentLoaded', function () {
             ['mouseenter', 'focus', 'click'].forEach(function (eventName) {
                 button.addEventListener(eventName, function () {
                     showActivity(button.dataset.activityKey);
+                    if (eventName === 'click' && window.matchMedia('(max-width: 850px)').matches) {
+                        timelineLink.scrollIntoView({block:'center'});
+                    }
                 });
             });
         });
