@@ -8,7 +8,8 @@
   const vert = `
     attribute vec3 point,normal;
     uniform vec3 angles;
-    uniform float travel, lift;
+    uniform float lift;
+    uniform vec3 hinge;
     varying vec3 n, xyz;
     vec3 rotateModel(vec3 v) {
       vec3 s=sin(angles),c=cos(angles);
@@ -17,8 +18,12 @@
       return vec3(q.x*c.z-q.y*s.z,q.x*s.z+q.y*c.z,q.z);
     }
     void main() {
-      xyz=rotateModel(point+vec3(0.,0.,travel));
-      n=rotateModel(normal);
+      // Keep the diver and lid articulated about their own pivots at the rim.
+      float c=cos(hinge.z), s=sin(hinge.z);
+      mat2 twist=mat2(c,s,-s,c);
+      vec2 position=twist*(point.xy-hinge.xy)+hinge.xy;
+      xyz=rotateModel(vec3(position,point.z));
+      n=rotateModel(vec3(twist*normal.xy,normal.z));
       gl_Position=vec4(xyz.xy*1.32+vec2(0.,lift),-xyz.z,1.-.14*xyz.z);
     }`;
   const frag = `
@@ -35,9 +40,8 @@
           +68.*(.53+v*.45)*strip(u+.85,125.);
       float g=13.+lit*19.+5.*v+14.*y-6.*x+spec+8.*w+18.*w*strip(u+.47-.27*y,35.);
       vec3 rgb=vec3(g,g*1.01+1.,g*1.05+3.);
-      if(material>1.5) rgb=vec3(220.,63.,10.)*(lit*.54+.28+.18*y+.69*w)
-           +spec*vec3(.70,.9,.87)+vec3(25.,6.,2.);
-      else if(material>.5) rgb=vec3(8.,8.,10.)+4.*lit+.13*spec;
+      if(material>1.5) rgb=vec3(136.+84.*lit+51.*w+.45*spec);
+      else if(material>.5) rgb=vec3(18.,18.,20.)+16.*lit+.48*spec;
       gl_FragColor=vec4(rgb/255.,1.);
     }`;
   function shader(type,src) {
@@ -67,19 +71,20 @@
     }
     const parts=data.meshes.map(mesh=>{
       const p=mesh.primitives[0];
-      return {point:upload(p.attributes.POSITION),normal:upload(p.attributes.NORMAL),
+      return {name:mesh.name,point:upload(p.attributes.POSITION),normal:upload(p.attributes.NORMAL),
         idx:upload(p.indices),count:data.accessors[p.indices].count,material:p.material};
     });
     const locations=['point','normal'].map(name=>gl.getAttribLocation(program,name));
-    const [angles,travel,material,lift]=['angles','travel','material','lift'].map(name=>gl.getUniformLocation(program,name));
+    const [angles,hinge,material,lift]=['angles','hinge','material','lift'].map(name=>gl.getUniformLocation(program,name));
     gl.enable(gl.DEPTH_TEST);
     gl.enable(gl.CULL_FACE);
     gl.viewport(0,0,canvas.width,canvas.height);
     gl.clearColor(0,0,0,0);
     return (time,dx,dy,press) => {
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-      gl.uniform3f(angles,-.45+.23*Math.sin(time*.71)+.48*dx,.26+.092*Math.sin(time*.92)+.29*dy,.15+.075*Math.sin(time*.62));
-      gl.uniform1f(lift,.022*Math.sin(time*1.02));
+      gl.uniform3f(angles,-.225+.18*Math.sin(time*.71)+.39*dx,.11+.048*Math.sin(time*.92)+.16*dy,.026+.043*Math.sin(time*.62));
+      gl.uniform1f(lift,.016*Math.sin(time*1.02));
+      const dive=.045*Math.sin(2.6*time)+.018*Math.sin(4.3*time);
       for (const part of parts) {
         for (let j=0;j<2;j++) {
           gl.bindBuffer(gl.ARRAY_BUFFER,j?part.normal:part.point);
@@ -87,7 +92,9 @@
           gl.vertexAttribPointer(locations[j],3,gl.FLOAT,false,0,0);
         }
         gl.uniform1f(material,part.material);
-        gl.uniform1f(travel,part.material===2?-.048*press:0);
+        if (part.name==='Diver') gl.uniform3f(hinge,.05,.035,dive-.085*press);
+        else if (part.name==='Lid') gl.uniform3f(hinge,.44,-.08,.022+.022*Math.sin(2.6*time-.5)+.12*press);
+        else gl.uniform3f(hinge,0,0,0);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,part.idx);
         gl.drawElements(gl.TRIANGLES,part.count,gl.UNSIGNED_SHORT,0);
       }
@@ -139,7 +146,7 @@
     cancelAnimationFrame(timer);
     button.classList.remove('ready');
     button.disabled=true;
-    button.setAttribute('aria-label','게임패드 방향키를 담은 game_digger22 심볼');
+    button.setAttribute('aria-label','쓰레기통에 뛰어든 사람을 그린 game_digger22 심볼');
   }
   canvas.addEventListener('webglcontextlost',still);
   fetch('/brand/game_digger22.glb').then(response=>response.arrayBuffer()).then(bytes=>{
