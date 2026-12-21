@@ -19,6 +19,7 @@
     target.querySelector('.share-note').textContent = '';
     target.querySelector('.share-url').hidden = true;
     target.showModal();
+    window.gdInterest?.send('detail',target.closest('[data-product]').dataset.product);
     target.querySelector('.sheet-body').scrollTop = 0;
   }
   function leave() {
@@ -58,6 +59,9 @@
   }
   storefront.addEventListener('click', event => {
     const link = event.target.closest('a');
+    if (link?.matches('.sheet-end [download]') && !event.defaultPrevented) {
+      window.gdInterest?.send('brief',link.closest('[data-product]').dataset.product);
+    }
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
     if (link.dataset.pick) {
       event.preventDefault();

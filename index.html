@@ -6,6 +6,7 @@
   <title>game_digger22 | 팝업 체험 게임, 개발자 인터뷰 릴스, 전시 지도</title>
   <meta name="description" content="브랜드의 30초 체험 게임, 신작 개발자 인터뷰, 전시 부스 지도까지. 로지텍과 인디게임 전시 현장에서 만든 작업을 확인하고 제작비와 일정을 비교해 보세요.">
   <link rel="canonical" href="https://game-digger22-portfolio.vercel.app/">
+  <meta name="referrer" content="strict-origin">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:site_name" content="game_digger22">
   <meta property="og:locale" content="ko_KR">
@@ -21,6 +22,8 @@
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/experience.css">
   <link rel="stylesheet" href="/packages.css">
+  <link rel="stylesheet" href="/home.css">
+  <script defer src="/interest.js"></script>
   <script defer src="/quote-pdf.js"></script>
   <script defer src="/estimate.js"></script>
   <script defer src="/script.js"></script>
@@ -32,12 +35,10 @@
     <div class="bar">
       <a class="brand" href="#cover" aria-label="game_digger22 홈" lang="en"><img src="/brand/lockup.svg" alt="game_digger22" width="590" height="84"></a>
       <nav id="nav" aria-label="주요 메뉴">
-        <a href="#services">제작 패키지</a>
-        <a href="#about">소개</a>
+        <a href="#services">패키지</a>
+        <a href="#about">기획자 소개</a>
         <a href="/projects.html">프로젝트</a>
-        <a href="/awards.html">수상</a>
-        <a href="#custom">맞춤 제작</a>
-        <a href="#estimate">예상 견적</a>
+        <a href="#estimate">견적 계산</a>
         <a class="top-cta" href="#contact">협업 문의</a>
       </nav>
       <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기" hidden><span></span><span></span><span></span></button>
@@ -54,8 +55,7 @@
         </div>
         <div class="headline">
           <h1>한 판 해볼까?</h1>
-          <p>브랜드 팝업에선 게임으로 제품을 체험하게 합니다.<br>게임사와 전시팀을 위해 신작을 알리는 릴스와 부스 지도를 만듭니다.</p>
-          <div class="lead-links"><a href="#services">패키지 비교하기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon" aria-hidden="true"><path d="M12 3v17M4 12l8 8 8-8"/></svg></a><a href="/projects.html">프로젝트 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+          <p>팝업 체험 게임과 개발자 인터뷰, 전시 지도를 만듭니다.</p>
         </div>
       </div>
     </div>
@@ -64,15 +64,14 @@
       <div class="products">
         <article class="product" data-product="popup" data-costs="custom" data-name="30초 제품 체험 게임" data-days="약 15영업일" data-prep="테스트 제품과 브랜드 자료를 받고 조작 방식을 정한 뒤" data-hint="제품명, 행사일과 장소, 방문객이 직접 써봤으면 하는 기능을 알려주세요." data-example="예) 서울에서 키보드 팝업을 엽니다. 손님이 30초 동안 키감을 비교할 수 있는 게임이 필요합니다.">
           <a class="product-open" href="#package-popup" aria-label="30초 제품 체험 게임, 300만 원부터, 패키지 자세히 보기">
-            <div class="product-photo"><img src="/images/gallery/logitech-unite-playtest.webp" alt="로지텍 부스에서 마우스 체험 게임을 플레이하는 방문객" style="object-position:50% 56%" decoding="async"><span class='result-photo'><span>로지텍</span>900명 이상 체험</span><span class="product-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
+            <div class="product-photo"><img src="/images/gallery/logitech-unite-playtest.webp" alt="로지텍 부스에서 마우스 체험 게임을 플레이하는 방문객" style="object-position:50% 56%" decoding="async"></div>
             <div class="product-body">
               <span class="product-buyer">브랜드와 팝업 대행사</span>
               <h3>30초 제품 체험 게임</h3>
-              <p>키보드 타건감이나 마우스 휠의 감각을 한 판 안에 직접 느껴봅니다.</p>
               <div class="product-rate"><span><b>300만 원</b>부터</span><time datetime="P15D">약 15영업일</time></div>
             </div>
           </a>
-          <div class="product-actions"><a class="product-select" href="#contact" data-pick="popup" aria-label="30초 제품 체험 게임 견적과 문의">견적과 문의 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon" aria-hidden="true"><path d="M3 12h17M12 4l8 8-8 8"/></svg></a><a href="#package-popup" aria-label="30초 제품 체험 게임 상세 보기">상세 보기</a></div>
+          
           <dialog id="package-popup" aria-labelledby="name-popup" class="package-modal">
             <div class="sheet-tools">
               <span>game_digger22</span>
@@ -92,21 +91,20 @@
               <p>세금과 출장, 대관, 장비, 추가 인력, 유료 라이선스, 서버 비용은 별도입니다. 일정과 자료를 확인해 최종 견적을 드립니다.</p>
               <h3>문의하실 때</h3><p>제품명, 행사일과 장소, 방문객이 직접 써봤으면 하는 기능을 알려주세요.</p>
             </div>
-            <div class="sheet-end"><a href="/packages/popup.pdf" download="game_digger22_popup.pdf" aria-label="30초 제품 체험 게임 소개서 PDF 다운로드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 15v5h16v-5"/></svg> 소개서 PDF</a><a href="#contact" data-pick="popup">이 패키지로 문의 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon" aria-hidden="true"><path d="M3 12h17M12 4l8 8-8 8"/></svg></a></div>
+            <div class="sheet-end"><a href="/packages/popup.pdf" download="game_digger22_popup.pdf" aria-label="30초 제품 체험 게임 소개서 PDF 다운로드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 15v5h16v-5"/></svg> 소개서 PDF</a><a href="#contact" data-pick="popup">견적과 문의 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon" aria-hidden="true"><path d="M3 12h17M12 4l8 8-8 8"/></svg></a></div>
           </dialog>
           <noscript><a href="/packages/popup.pdf">소개서 PDF 다운로드</a></noscript>
         </article>
         <article class="product" data-product="reel" data-costs="one" data-name="개발자 인터뷰 릴스" data-days="약 5영업일" data-prep="촬영을 마치고 공개 가능한 게임 영상과 로고를 받은 뒤" data-hint="게임명, 영상 공개 희망일, 보여주고 싶은 플레이 장면을 알려주세요." data-example="예) 신작 출시를 앞두고 전투 시스템을 소개하려고 합니다. 개발자 한 명이 참여하고 플레이 영상을 제공할 수 있습니다.">
           <a class="product-open" href="#package-reel" aria-label="개발자 인터뷰 릴스, 45만 원부터, 패키지 자세히 보기">
-            <div class="product-photo"><img src="/images/gallery/beaver-friends-2026.webp" alt="비버롹스 현장의 game_digger22 비버 프렌즈 출입증과 모자" style="object-position:50% 91%" decoding="async"><span class='result-photo'><span>비버롹스</span>인터뷰 조회 2,261회</span><span class="product-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
+            <div class="product-photo"><img src="/images/gallery/beaver-friends-2026.webp" alt="비버롹스 현장의 game_digger22 비버 프렌즈 출입증과 모자" style="object-position:50% 91%" decoding="async"></div>
             <div class="product-body">
               <span class="product-buyer">게임사와 퍼블리셔</span>
               <h3>개발자 인터뷰 릴스</h3>
-              <p>개발자의 답변에 실제 플레이 장면을 붙여 신작의 재미를 보여줍니다.</p>
               <div class="product-rate"><span><b>45만 원</b>부터</span><time datetime="P5D">약 5영업일</time></div>
             </div>
           </a>
-          <div class="product-actions"><a class="product-select" href="#contact" data-pick="reel" aria-label="개발자 인터뷰 릴스 견적과 문의">견적과 문의 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon" aria-hidden="true"><path d="M3 12h17M12 4l8 8-8 8"/></svg></a><a href="#package-reel" aria-label="개발자 인터뷰 릴스 상세 보기">상세 보기</a></div>
+          
           <dialog id="package-reel" aria-labelledby="name-reel" class="package-modal">
             <div class="sheet-tools">
               <span>game_digger22</span>
@@ -126,21 +124,20 @@
               <p>세금과 출장, 대관, 장비, 추가 인력, 유료 라이선스, 서버 비용은 별도입니다. 일정과 자료를 확인해 최종 견적을 드립니다.</p>
               <h3>문의하실 때</h3><p>게임명, 영상 공개 희망일, 보여주고 싶은 플레이 장면을 알려주세요.</p>
             </div>
-            <div class="sheet-end"><a href="/packages/reel.pdf" download="game_digger22_reel.pdf" aria-label="개발자 인터뷰 릴스 소개서 PDF 다운로드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 15v5h16v-5"/></svg> 소개서 PDF</a><a href="#contact" data-pick="reel">이 패키지로 문의 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon" aria-hidden="true"><path d="M3 12h17M12 4l8 8-8 8"/></svg></a></div>
+            <div class="sheet-end"><a href="/packages/reel.pdf" download="game_digger22_reel.pdf" aria-label="개발자 인터뷰 릴스 소개서 PDF 다운로드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 15v5h16v-5"/></svg> 소개서 PDF</a><a href="#contact" data-pick="reel">견적과 문의 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon" aria-hidden="true"><path d="M3 12h17M12 4l8 8-8 8"/></svg></a></div>
           </dialog>
           <noscript><a href="/packages/reel.pdf">소개서 PDF 다운로드</a></noscript>
         </article>
         <article class="product" data-product="expo" data-costs="map three" data-name="전시 지도와 릴스 3편" data-days="약 15영업일" data-prep="최종 도면과 부스 정보를 받고 사전 촬영을 마친 뒤" data-hint="행사일과 장소, 부스 수, 배치도 확정일과 세 팀의 사전 촬영 가능일을 알려주세요." data-example="예) 출품팀 60곳이 참가하는 전시입니다. 사전 홍보 릴스에 나온 게임의 부스 위치를 바로 안내하고 싶습니다.">
           <a class="product-open" href="#package-expo" aria-label="전시 지도와 릴스 3편, 385만 원부터, 패키지 자세히 보기">
-            <div class="product-photo"><img src="/images/gallery/incheon-game-expo.webp" alt="인천 대학연합 인디게임 전시회의 대형 부스 배치도와 운영진" style="object-position:50% 43%" decoding="async"><span class='result-photo'><span>인천 대학연합전</span>전시 게임 20편</span><span class="product-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></div>
+            <div class="product-photo"><img src="/images/gallery/incheon-game-expo.webp" alt="인천 대학연합 인디게임 전시회의 대형 부스 배치도와 운영진" style="object-position:50% 43%" decoding="async"></div>
             <div class="product-body">
               <span class="product-buyer">전시 주최사와 운영 대행사</span>
               <h3>전시 지도와 릴스 3편</h3>
-              <p>릴스에서 눈에 띈 게임을 고르면 전시 지도에 부스 위치가 뜹니다.</p>
               <div class="product-rate"><span><b>385만 원</b>부터</span><time datetime="P15D">약 15영업일</time></div>
             </div>
           </a>
-          <div class="product-actions"><a class="product-select" href="#contact" data-pick="expo" aria-label="전시 지도와 릴스 3편 견적과 문의">견적과 문의 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon" aria-hidden="true"><path d="M3 12h17M12 4l8 8-8 8"/></svg></a><a href="#package-expo" aria-label="전시 지도와 릴스 3편 상세 보기">상세 보기</a></div>
+          
           <dialog id="package-expo" aria-labelledby="name-expo" class="package-modal">
             <div class="sheet-tools">
               <span>game_digger22</span>
@@ -160,80 +157,34 @@
               <p>세금과 출장, 대관, 장비, 추가 인력, 유료 라이선스, 서버 비용은 별도입니다. 일정과 자료를 확인해 최종 견적을 드립니다.</p>
               <h3>문의하실 때</h3><p>행사일과 장소, 부스 수, 배치도 확정일과 세 팀의 사전 촬영 가능일을 알려주세요.</p>
             </div>
-            <div class="sheet-end"><a href="/packages/expo.pdf" download="game_digger22_expo.pdf" aria-label="전시 지도와 릴스 3편 소개서 PDF 다운로드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 15v5h16v-5"/></svg> 소개서 PDF</a><a href="#contact" data-pick="expo">이 패키지로 문의 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon" aria-hidden="true"><path d="M3 12h17M12 4l8 8-8 8"/></svg></a></div>
+            <div class="sheet-end"><a href="/packages/expo.pdf" download="game_digger22_expo.pdf" aria-label="전시 지도와 릴스 3편 소개서 PDF 다운로드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 15v5h16v-5"/></svg> 소개서 PDF</a><a href="#contact" data-pick="expo">견적과 문의 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon" aria-hidden="true"><path d="M3 12h17M12 4l8 8-8 8"/></svg></a></div>
           </dialog>
           <noscript><a href="/packages/expo.pdf">소개서 PDF 다운로드</a></noscript>
         </article>
       </div>
-      <div class="fine-print"><p>제작 기간은 자료 준비와 촬영을 마친 뒤부터 계산합니다. 다른 패키지를 고르면 견적도 새로 계산됩니다.</p><a href="#estimate">항목별로 견적 내기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="icon" aria-hidden="true"><path d="M3 12h17M12 4l8 8-8 8"/></svg></a></div>
+      
     </section>
-    <section class="wrap chapter offers" id="custom" aria-labelledby="services-title">
-      <div class="rail">
-        <h2 id="services-title">맞춤 제작</h2>
-        <div class="offer-shortcuts">
-          <a class="btn solid" href="#estimate"><span>예상 </span>견적 계산 ↓</a>
-          <a href="/projects.html"><span>연도별 </span>프로젝트 ↗</a>
-          <a href="#about">발굴 이야기 ↓</a>
-        </div>
-      </div>
-      <div class="reading">
-        <details class="offer" id="offer-game">
-          <summary><span class="client">팝업을 여는 브랜드</span><strong>제품 체험 게임</strong><span class="toggle-mark" aria-hidden="true"></span></summary>
-          <div class="offer-copy">
-            <p>맞춤 제작을 맡기시면 제품 기능을 활용한 게임 한 종과 기기 내 순위표, 운영 가이드를 드립니다. 기존 게임에 로고와 제품 이미지만 적용할 수도 있습니다.</p>
-            <p class="example">로지텍 부스에서는 휠을 돌리고 엄지 버튼을 누르면 화면 속 마우스가 완성되는 30초 게임을 만들었습니다. 현장에서 900명 이상이 체험했습니다.</p>
-            <div class="case-links"><a href="/projects/logitech.html">로지텍 체험 게임 ↗</a></div>
-            <div class="offer-actions"><a class="btn solid" href="#scope-game">게임 견적 계산 ↓</a><a class="text-link" href="#contact" data-inquiry="game">게임 제작 문의 ↓</a></div>
-          </div>
-        </details>
-        <details class="offer" id="offer-show">
-          <summary><span class="client">대학과 행사 주최사</span><strong>인디게임 전시 기획과 운영</strong><span class="toggle-mark" aria-hidden="true"></span></summary>
-          <div class="offer-copy">
-            <p>참가팀 모집부터 부스 배치, 전시자 안내, 현장 운영과 결과 보고까지 맡습니다. 기획안이 있다면 당일 운영만 의뢰하셔도 됩니다.</p>
-            <p class="example">인천대에서는 전시 기획을 총괄하고 게임 20편을 소개하는 웹사이트를 만들었습니다. 서울게임타운에서는 개발 중인 게임도 전시할 수 있게 동료들과 심사 없이 부스를 배정했습니다.</p>
-            <div class="case-links"><a href="/projects/incheon.html">인천대 전시 ↗</a><a href="/projects/seoul-game-town.html">서울게임타운 ↗</a></div>
-            <div class="offer-actions"><a class="btn solid" href="#scope-show">전시 견적 계산 ↓</a><a class="text-link" href="#contact" data-inquiry="show">전시 기획 문의 ↓</a></div>
-          </div>
-        </details>
-        <details class="offer" id="offer-web">
-          <summary><span class="client">전시 운영팀과 문화기관</span><strong>행사 웹사이트와 운영 대시보드</strong><span class="toggle-mark" aria-hidden="true"></span></summary>
-          <div class="offer-copy">
-            <p>관람객은 행사 안내 페이지에서 일정을 확인하고 지도에서 부스를 찾습니다. 운영팀은 대시보드에서 참여 현황을 확인합니다. 필요한 화면만 골라 의뢰할 수 있습니다.</p>
-            <p class="example">비버롹스에서는 게임 100개의 위치를 웹 지도에 담았습니다. 국립현대미술관에서는 자문단이 남긴 의견을 담당자가 전시별로 모아 보는 서비스를 팀과 만들었습니다.</p>
-            <div class="case-links"><a href="/projects/beaver.html">비버롹스 지도 ↗</a><a href="/projects/mmca.html">국립현대미술관 사례 ↗</a></div>
-            <div class="offer-actions"><a class="btn solid" href="#scope-web">웹 견적 계산 ↓</a><a class="text-link" href="#contact" data-inquiry="web">웹 개발 문의 ↓</a></div>
-          </div>
-        </details>
-        <details class="offer" id="offer-film">
-          <summary><span class="client">게임 개발사와 홍보팀</span><strong>개발자 인터뷰와 릴스</strong><span class="toggle-mark" aria-hidden="true"></span></summary>
-          <div class="offer-copy">
-            <p>질문을 준비하고 현장에서 촬영한 뒤 팀별로 릴스 한 편씩 편집합니다. 촬영해 둔 영상이 있으면 자막을 넣은 30~60초 세로 영상으로 편집해 드립니다.</p>
-            <p class="example">비버롹스에서 여섯 팀을 만나 인터뷰했습니다. 개발자가 말하는 순간에 실제 플레이 장면을 보여주고, 게임 이름과 부스 번호를 자막으로 넣었습니다.</p>
-            <div class="case-links"><a href="/projects/media.html">인터뷰 영상 ↗</a><a href="/projects/beaver.html">비버롹스 릴스 ↗</a></div>
-            <div class="offer-actions"><a class="btn solid" href="#scope-film">영상 견적 계산 ↓</a><a class="text-link" href="#contact" data-inquiry="film">인터뷰 제작 문의 ↓</a></div>
-          </div>
-        </details>
+    <section class="wrap planner" id="about" aria-labelledby="about-title">
+      <div class="portrait"><img src="/images/gallery/me.jpeg" alt="game_digger22 로고가 있는 발표 화면 앞에 선 기획자 장은태" width="1100" height="825" loading="lazy"></div>
+      <div class="bio">
+        <h2 id="about-title">기획자 소개</h2>
+        <h3>게임에 관한 거라면,<br>일단 뛰어듭니다.</h3>
+        <p class="who-am-i"><strong>game_digger22</strong> 장은태</p>
+        <p>게임을 기획하고 직접 개발합니다. 전시가 열리면 제가 만든 게임을 옆에 두고 관람객의 손을 봅니다. 어디서 망설이고 어떤 순간에 한 번 더 해보는지 궁금하거든요.</p>
+        <p>그때 발견한 작은 불편을 다음 게임의 규칙이나 전시장의 동선에 반영합니다.</p>
+        <div class="profile-links"><a href="/projects.html">프로젝트</a><a href="/awards.html">수상 이력</a><a href="#contact">협업 문의</a></div>
       </div>
     </section>
-    <section class="wrap chapter" id="about" aria-labelledby="about-title">
-      <div class="rail">
-        <h2 id="about-title">기획자 소개</h2><p class="motto">게임에 관한 거라면,<br>일단 뛰어듭니다.</p>
-        <a class="origin-link" href="https://www.youtube.com/watch?v=ewDBbOqSnFU" target="_blank" rel="noopener noreferrer" aria-label="Dumpster Diving 참고 영상 보기, YouTube 새 창">
-          <img src="/images/gamedigger22_logo.png" width="500" height="500" loading="lazy" alt="쓰레기통 밖으로 두 다리만 나온 초기 로고">
-          <span><strong lang="en">Dumpster Diving</strong><span>참고 영상 보기 ↗</span></span>
-        </a>
-      </div>
-      <div class="reading origin">
-        <h3>쓰레기통에 뛰어든 사람은 뭘 찾고 있을까요?</h3>
-        <p id="diver-caption">버려진 물건 더미에서 게임기를 건져 올리는 ‘덤스터 다이빙(Dumpster Diving)’에서 로고를 따왔습니다. 두 다리만 삐죽 내놓고 쓰레기통을 뒤지는 사람이 꼭 저 같았거든요. 게임에 관한 건 뭐든 직접 해봐야 직성이 풀립니다.</p>
+    <div class="wrap drawers">
+<details class="fold fold-intro"><summary>로고에 담긴 이야기<span aria-hidden="true"></span></summary><div class="story-copy">
+       <p id="diver-caption">버려진 물건 더미에서 게임기를 건져 올리는 ‘덤스터 다이빙(Dumpster Diving)’에서 로고를 따왔습니다. 두 다리만 삐죽 내놓고 쓰레기통을 뒤지는 사람이 꼭 저 같았거든요. 게임에 관한 건 뭐든 직접 해봐야 직성이 풀립니다.</p>
         <p>《<a href="/projects/anti-v.html">Anti-V: Reboot</a>》를 들고 전시에 나갔을 때는 ‘누가 우리 게임 앞에 멈춰 설까?’가 궁금했습니다. 관람객이 되어 부스 사이를 걸으니 질문이 바뀌었습니다. ‘이 많은 게임 중에 뭘 먼저 해볼까?’</p>
         <p>그래서 전시를 열 때면 부스 안팎을 오갑니다. 안에서는 개발자에게 게임 이야기를 듣고 밖에서는 관람객처럼 게임을 골라 한 판 해봅니다.</p>
-        <details class="profile"><summary>프로필 보기</summary>
-          <div><img src="/images/About_me.jpeg" alt="전시 부스에 선 장은태" loading="lazy">
-          <p><strong>game_digger22</strong><br>기획자 겸 개발자 장은태<br>경상국립대학교 토목공학 졸업<br>1998년 10월 13일생<br>경상남도 진주시<br><a class="kit-link" href="/brand/game_digger22.zip" download>로고와 3D 심볼 받기 (ZIP) ↓</a></p></div>
-        </details></div>
-    </section>
-    <section class="wrap chapter show-work" id="recent" aria-labelledby="recent-title">
+       <div class="profile-links"><a href="https://www.youtube.com/watch?v=ewDBbOqSnFU" target="_blank" rel="noopener noreferrer">Dumpster Diving 영상</a>
+       <a href="/brand/game_digger22.zip" download>로고와 3D 심볼 받기</a></div>
+       <p class="small-profile">경상국립대학교 토목공학 졸업 / 경상남도 진주시</p>
+    </div></details>
+<details class="fold fold-story"><summary>게임을 발굴하는 일곱 장면<span aria-hidden="true"></span></summary><section class="wrap chapter show-work" id="recent" aria-labelledby="recent-title">
       <div class="rail">
         <h2 id="recent-title">게임을 발굴하는 법</h2>
         <nav class="scene-jumps" aria-label="일곱 장면 바로가기"><a href="#scene-game-huddlers" aria-label="01 게임허들러즈">01</a><a href="#scene-anti-v" aria-label="02 Anti-V: Reboot">02</a><a href="#scene-seoul-game-town" aria-label="03 서울게임타운">03</a><a href="#scene-beaver" aria-label="04 비버롹스 2026">04</a><a href="#scene-incheon" aria-label="05 인천 대학연합 인디게임 전시회">05</a><a href="#scene-logitech" aria-label="06 로지텍 MX Master 4">06</a><a href="#scene-mmca" aria-label="07 국립현대미술관 제13기 고객자문단">07</a></nav>
@@ -303,8 +254,8 @@
         </div>
         <a class="all-link" href="/projects.html">프로젝트 11개 연도별로 보기 ↗</a>
       </div>
-    </section>
-    <section class="wrap chapter" id="press" aria-labelledby="press-title">
+    </section></details>
+<details class="fold fold-press"><summary>관련 기사<span aria-hidden="true"></span></summary><section class="wrap chapter" id="press" aria-labelledby="press-title">
       <div class="rail"><h2 id="press-title">관련 기사</h2><p class="guide">서울게임타운을 연 과정과 《Anti-V: Reboot》 개발팀 인터뷰를 기사로 읽어보세요.</p></div>
       <div class="reading"><a class="news" href="https://www.mt.co.kr/industry/2026/07/08/2026070715375551305" target="_blank" rel="noopener noreferrer"><time>2026.07.08</time><strong>머니투데이</strong><span>인디게임 전시회 ‘서울게임타운 2’ 판교서 개최</span><svg class="icon " viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 <a class="news" href="https://game.donga.com/120615/" target="_blank" rel="noopener noreferrer"><time>2025.12.10</time><strong>게임동아</strong><span>1인 개발에서 팀으로 성장, ‘안티 브이 리부트’ 개발한 데프캣 스튜디오</span><svg class="icon " viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
@@ -312,8 +263,56 @@
 <a class="news" href="https://www.thisisgame.com/articles/402767" target="_blank" rel="noopener noreferrer"><time>2025</time><strong>디스이즈게임</strong><span>모든 게임이 존중받는 전시회, ‘서울게임타운’ 개최</span><svg class="icon " viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 <a class="news" href="https://www.gamemeca.com/view.php?gid=1762842" target="_blank" rel="noopener noreferrer"><time>2025</time><strong>게임메카</strong><span>‘게임, AI로 레벨업’, B2B 네트워킹 7월에 열린다</span><svg class="icon " viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 <a class="news" href="https://www.gamemeca.com/view.php?gid=1758194" target="_blank" rel="noopener noreferrer"><time>2025.02.11</time><strong>게임메카</strong><span>현직 개발자 경험 전달, 메이플 대학생 캠프 열렸다</span><svg class="icon " viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
-    </section>
-    <section class="wrap chapter estimator" id="estimate" aria-labelledby="estimate-title">
+    </section></details>
+<details class="fold fold-custom"><summary>맞춤 제작 범위<span aria-hidden="true"></span></summary><section class="wrap chapter offers" id="custom" aria-labelledby="services-title">
+      <div class="rail">
+        <h2 id="services-title">맞춤 제작</h2>
+        <div class="offer-shortcuts">
+          <a class="btn solid" href="#estimate"><span>예상 </span>견적 계산 ↓</a>
+          <a href="/projects.html"><span>연도별 </span>프로젝트 ↗</a>
+          <a href="#about">발굴 이야기 ↓</a>
+        </div>
+      </div>
+      <div class="reading">
+        <details class="offer" id="offer-game">
+          <summary><span class="client">팝업을 여는 브랜드</span><strong>제품 체험 게임</strong><span class="toggle-mark" aria-hidden="true"></span></summary>
+          <div class="offer-copy">
+            <p>맞춤 제작을 맡기시면 제품 기능을 활용한 게임 한 종과 기기 내 순위표, 운영 가이드를 드립니다. 기존 게임에 로고와 제품 이미지만 적용할 수도 있습니다.</p>
+            <p class="example">로지텍 부스에서는 휠을 돌리고 엄지 버튼을 누르면 화면 속 마우스가 완성되는 30초 게임을 만들었습니다. 현장에서 900명 이상이 체험했습니다.</p>
+            <div class="case-links"><a href="/projects/logitech.html">로지텍 체험 게임 ↗</a></div>
+            <div class="offer-actions"><a class="btn solid" href="#scope-game">게임 견적 계산 ↓</a><a class="text-link" href="#contact" data-inquiry="game">게임 제작 문의 ↓</a></div>
+          </div>
+        </details>
+        <details class="offer" id="offer-show">
+          <summary><span class="client">대학과 행사 주최사</span><strong>인디게임 전시 기획과 운영</strong><span class="toggle-mark" aria-hidden="true"></span></summary>
+          <div class="offer-copy">
+            <p>참가팀 모집부터 부스 배치, 전시자 안내, 현장 운영과 결과 보고까지 맡습니다. 기획안이 있다면 당일 운영만 의뢰하셔도 됩니다.</p>
+            <p class="example">인천대에서는 전시 기획을 총괄하고 게임 20편을 소개하는 웹사이트를 만들었습니다. 서울게임타운에서는 개발 중인 게임도 전시할 수 있게 동료들과 심사 없이 부스를 배정했습니다.</p>
+            <div class="case-links"><a href="/projects/incheon.html">인천대 전시 ↗</a><a href="/projects/seoul-game-town.html">서울게임타운 ↗</a></div>
+            <div class="offer-actions"><a class="btn solid" href="#scope-show">전시 견적 계산 ↓</a><a class="text-link" href="#contact" data-inquiry="show">전시 기획 문의 ↓</a></div>
+          </div>
+        </details>
+        <details class="offer" id="offer-web">
+          <summary><span class="client">전시 운영팀과 문화기관</span><strong>행사 웹사이트와 운영 대시보드</strong><span class="toggle-mark" aria-hidden="true"></span></summary>
+          <div class="offer-copy">
+            <p>관람객은 행사 안내 페이지에서 일정을 확인하고 지도에서 부스를 찾습니다. 운영팀은 대시보드에서 참여 현황을 확인합니다. 필요한 화면만 골라 의뢰할 수 있습니다.</p>
+            <p class="example">비버롹스에서는 게임 100개의 위치를 웹 지도에 담았습니다. 국립현대미술관에서는 자문단이 남긴 의견을 담당자가 전시별로 모아 보는 서비스를 팀과 만들었습니다.</p>
+            <div class="case-links"><a href="/projects/beaver.html">비버롹스 지도 ↗</a><a href="/projects/mmca.html">국립현대미술관 사례 ↗</a></div>
+            <div class="offer-actions"><a class="btn solid" href="#scope-web">웹 견적 계산 ↓</a><a class="text-link" href="#contact" data-inquiry="web">웹 개발 문의 ↓</a></div>
+          </div>
+        </details>
+        <details class="offer" id="offer-film">
+          <summary><span class="client">게임 개발사와 홍보팀</span><strong>개발자 인터뷰와 릴스</strong><span class="toggle-mark" aria-hidden="true"></span></summary>
+          <div class="offer-copy">
+            <p>질문을 준비하고 현장에서 촬영한 뒤 팀별로 릴스 한 편씩 편집합니다. 촬영해 둔 영상이 있으면 자막을 넣은 30~60초 세로 영상으로 편집해 드립니다.</p>
+            <p class="example">비버롹스에서 여섯 팀을 만나 인터뷰했습니다. 개발자가 말하는 순간에 실제 플레이 장면을 보여주고, 게임 이름과 부스 번호를 자막으로 넣었습니다.</p>
+            <div class="case-links"><a href="/projects/media.html">인터뷰 영상 ↗</a><a href="/projects/beaver.html">비버롹스 릴스 ↗</a></div>
+            <div class="offer-actions"><a class="btn solid" href="#scope-film">영상 견적 계산 ↓</a><a class="text-link" href="#contact" data-inquiry="film">인터뷰 제작 문의 ↓</a></div>
+          </div>
+        </details>
+      </div>
+    </section></details>
+<details class="fold fold-estimate"><summary>항목별 견적 계산<span aria-hidden="true"></span></summary><section class="wrap chapter estimator" id="estimate" aria-labelledby="estimate-title">
       <div class="rail">
         <div class="quote-heading"><h2 id="estimate-title" tabindex="-1">예상 견적</h2><button type="button" class="quiet" id="start-over" disabled>초기화</button></div>
         <div class="quote-box"><strong class="pack-name" data-package-label hidden></strong>
@@ -413,7 +412,8 @@
           <p>세금, 출장, 대관, 장비, 추가 인력, 유료 라이선스와 서버 비용은 별도입니다. 여러 건을 의뢰하거나 표시된 범위를 넘는 경우에는 일정과 자료를 확인한 뒤 최종 금액을 안내합니다.</p>
         </div>
       </div>
-    </section>
+    </section></details>
+    </div>
     <section class="wrap inquiry chapter" id="contact" aria-labelledby="inquiry-title">
       <div class="rail">
           
@@ -436,12 +436,18 @@
           <select id="service">
             <option value="">함께 정하고 싶어요</option><option data-offer="game">제품 체험 게임</option><option data-offer="show">인디게임 전시 기획과 운영</option><option data-offer="web">행사 웹사이트와 운영 대시보드</option><option data-offer="film">개발자 인터뷰와 릴스</option><option>기타 협업</option>
           </select></div>
+          <div class="org-field">
+            <label for="company">기업명 <span>선택</span></label>
+            <input id="company" autocomplete="organization" maxlength="50" placeholder="회사 또는 기관 이름">
+            <label class="consent" hidden><input type="checkbox" id="include-org"><span>문의 준비 시 기업명과 관심 상품을 90일 동안 분석에 활용하는 데 동의합니다. (선택)</span></label>
+            <span class="org-validation" hidden>회사명에는 이메일이나 개인 연락처를 넣지 마세요. 분석에는 익명으로 집계됩니다.</span>
+          </div>
           <label for="project">어떤 작업이 필요하신가요? <span>선택</span></label>
           <textarea id="project" rows="4" maxlength="440" placeholder="예) 신제품 팝업에서 방문객이 30초 안에 마우스의 새 기능을 써보는 게임을 만들고 싶습니다."></textarea>
           <div class="fields"><div><label for="when">일정 <span>선택</span></label><input type="text" id="when" maxlength="70" placeholder="행사일 또는 희망 납기"></div>
             <div><label for="budget">희망 예산 <span>선택</span></label><input type="text" id="budget" maxlength="60" placeholder="협의 가능"></div></div>
           <div class="actions"><a class="btn solid mail-draft" href="mailto:gamedigger3@gmail.com">메일 초안 열기 <svg class="icon " viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button class="copy" type="button" data-copy-text>문의 내용 복사 <svg class="icon " viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8h12v13H8zM4 16H3V3h12v1"/></svg></button></div>
-          <p class="privacy">메일 앱에서 전송을 눌러야 문의가 접수됩니다. 메일 앱이 없다면 내용을 복사해 보내주세요. 이 사이트에는 입력 내용이 저장되지 않습니다.</p>
+          <p class="privacy">메일 앱에서 직접 보내주세요. 문의 내용과 일정, 예산은 이 사이트에 저장하지 않습니다.</p>
           <span class="copy-status" role="status"></span>
           <textarea class="fallback" rows="5" aria-label="직접 복사할 문의 내용" readonly hidden></textarea>
         </div>
@@ -451,6 +457,17 @@
   <footer>
     <div class="wrap foot">
       <span>© 2026 game_digger22</span>
+      <a href="/awards.html">수상</a>
+      <button type="button" data-stats-info>이용 통계 안내</button>
+      <dialog class="stats-info" aria-labelledby="stats-title">
+        <h2 id="stats-title">이용 통계 안내</h2>
+        <p>상품 상세 열기, 견적 선택, 소개서 클릭, 견적서 생성, 메일 초안 열기와 문의 내용 복사 횟수를 한국 날짜 기준으로 90일간 집계합니다. 실제 발송 여부는 수집하지 않습니다.</p>
+        <p>일반 방문은 익명으로 집계합니다. 기업별로 보낸 제안 링크는 그 링크를 받은 기업의 활동으로 분류하며 개별 방문자의 소속을 확인하지 않습니다.</p>
+        <p>기업명을 입력하고 분석에 동의한 경우에만 메일 초안을 열거나 내용을 복사할 때 기업명과 관심 상품을 함께 기록합니다. 이름이나 연락처는 입력하지 마세요. 기업명을 입력하지 않아도 문의할 수 있습니다.</p>
+        <p>통계에는 IP 주소, 이메일, 문의 본문, 예산, 방문자 식별자를 남기지 않습니다. 관리자는 장은태이며 삭제 요청은 gamedigger3@gmail.com으로 받습니다.</p>
+        <label><input type="checkbox" id="allow-stats"> 이 브라우저에서 이용 통계 허용</label>
+        <form method="dialog"><button class="btn">닫기</button></form>
+      </dialog>
       <a class="" href="https://www.instagram.com/game_digger22/" target="_blank" rel="noopener noreferrer">Instagram <svg class="icon " viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a> <a class="" href="https://github.com/sopa3344" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon " viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       <a href="#main">맨 위로 <svg class="icon north" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
     </div>

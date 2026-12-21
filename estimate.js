@@ -100,7 +100,11 @@ function initEstimate(onChange) {
     refresh();
     onChange();
   }
-  estimator.addEventListener('change', update);
+  estimator.addEventListener('change', () => {
+    update();
+    const quote = current();
+    if (quote) window.gdInterest?.send('quote',quote.pack?.product || 'custom');
+  });
   for (const button of downloads) {
     button.addEventListener('click', async () => {
       const quote = current();
@@ -115,6 +119,7 @@ function initEstimate(onChange) {
       label.textContent = '생성 중';
       try {
         await downloadEstimatePDF(quote);
+        window.gdInterest?.send('pdf',quote.pack?.product || 'custom');
         if (current()?.lines.join() === quote.lines.join()) {
           message.textContent = '견적서 다운로드를 시작했습니다.';
         }
@@ -146,6 +151,7 @@ function initEstimate(onChange) {
     if (!pack || !pack.keys.every(value => inputs.some(item => item.value === value))) return;
     inputs.forEach(input => { input.checked = pack.keys.includes(input.value); });
     update();
+    window.gdInterest?.send('quote',key);
   }
   return {current,update,selectPackage};
 }

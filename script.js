@@ -304,6 +304,7 @@ if (compose) {
   function makeDraft() {
     const when = document.querySelector('#when').value.trim();
     const budget = document.querySelector('#budget').value.trim();
+    const company = document.querySelector('#company')?.value.trim() || '';
     const project = document.querySelector('#project').value.trim();
     const quote = estimate.current();
     const requested = quote?.services || service.value || '프로젝트 상담';
@@ -314,6 +315,7 @@ if (compose) {
       '', '의뢰 분야  ' + requested,
       ...(quote ? ['', ...quote.lines, '예상 시작가  ' + quote.formatted + ' (세금과 실비 별도)', ''] : []),
       ...(quote?.schedule ? ['안내받은 제작 기간  ' + quote.schedule] : []),
+      ...(company ? ['기업명  ' + company] : []),
       '희망 일정  ' + (when || '협의 가능'), '희망 예산  ' + (budget || '협의 가능'),
       '', project || (quote?.pack ? '위 패키지로 진행할 수 있는 일정과 최종 견적을 알려주세요.' : '구체적인 작업 범위와 진행 방식을 함께 논의하고 싶습니다.'), '', '감사합니다.'
     ].join('\r\n');
@@ -331,12 +333,14 @@ if (compose) {
     try {
       await navigator.clipboard.writeText(value);
       status.textContent = success;
+      return true;
     } catch {
       status.textContent = '아래에서 직접 복사해 주세요.';
       fallback.hidden = false;
       fallback.value = value;
       fallback.focus();
       fallback.select();
+      return false;
     }
   }
   const question = document.querySelector('#project');
@@ -412,8 +416,15 @@ if (compose) {
   syncMail();
   window.addEventListener('pageshow', estimate.update);
   addrCopy.addEventListener('click', () => copyText(email, addrStatus, '이메일 주소를 복사했습니다.'));
-  compose.querySelector('[data-copy-text]').addEventListener('click', () => {
+  mail.addEventListener('click', () => {
+    window.gdInterest?.send('mail',estimate.current()?.pack?.product || 'custom',window.gdInterest?.company());
+  });
+  compose.querySelector('[data-copy-text]').addEventListener('click', async () => {
     const draft = makeDraft();
-    copyText(draft.subject + '\n\n' + draft.body, copyStatus, '문의 제목과 본문을 복사했습니다.');
+    const product = estimate.current()?.pack?.product || 'custom';
+    const company = window.gdInterest?.company();
+    if (await copyText(draft.subject + '\n\n' + draft.body, copyStatus, '문의 제목과 본문을 복사했습니다.')) {
+      window.gdInterest?.send('copy',product,company);
+    }
   });
 }
