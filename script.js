@@ -340,6 +340,13 @@ if (compose) {
   }
   const question = document.querySelector('#project');
   const offers = [...document.querySelectorAll('[data-inquiry]')];
+  // Opening a shared service link must not add a paid item to the quote.
+  function openSharedOffer() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('details.offer')) target.open = true;
+  }
+  openSharedOffer();
+  window.addEventListener('hashchange', openSharedOffer);
   const examples = {
     game: '예) 신제품 팝업에서 방문객이 마우스의 새 버튼을 직접 써보는 30초 게임이 필요합니다.',
     show: '예) 대학 게임 동아리 10팀이 참가합니다. 부스 배치와 안내문 작성, 행사 당일 운영을 맡기고 싶습니다.',
