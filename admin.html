@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>관심 상품 분석 | game_digger22</title>
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script defer src="/admin-api.js"></script>
+  <script defer src="/admin.js"></script>
+</head>
+<body>
+  <header><div class="wrap top">
+    <a href="/" aria-label="포트폴리오 홈"><img src="/brand/lockup.svg" width="186" height="27" alt="game_digger22"></a>
+    <span id="admin-tag">관리자</span>
+    <div id="tools" hidden><button id="refresh">새로고침</button><button id="logout">로그아웃</button></div>
+  </div></header>
+  <main class="wrap">
+    <noscript>관리자 화면을 사용하려면 자바스크립트를 켜주세요.</noscript>
+    <p id="loading" role="status">접속 권한을 확인하고 있습니다.</p>
+    <section id="gate" hidden aria-labelledby="gate-title">
+      <h1 id="gate-title">관리자 로그인</h1>
+      <p>기업별로 어떤 상품을 보고 견적을 확인했는지 살펴보세요.</p>
+      <form id="login">
+        <label for="key">관리자 접속 코드</label>
+        <input id="key" type="password" required autocomplete="current-password" spellcheck="false" autocapitalize="off" aria-describedby="login-message">
+        <button class="solid" type="submit">대시보드 열기</button>
+        <p id="login-message" role="alert"></p>
+      </form>
+      <button id="retry" class="line" hidden>연결 다시 시도</button>
+      <button id="logout-retry" class="line" hidden>로그아웃 다시 시도</button>
+      <aside><a href="https://supabase.com/dashboard/project/pcpvfwmsrorquiidzyeu/integrations/vault/secrets" target="_blank" rel="noopener noreferrer">관리 코드 확인</a>
+        <p>Supabase Vault에서 <b>portfolio_admin</b> 값을 복사해 주세요. 로그인은 8시간 동안 유지됩니다.</p>
+      </aside>
+    </section>
+    <div id="dashboard" hidden>
+      <div class="hero">
+        <div><h1 tabindex="-1" id="title">기업별 관심 상품</h1><p id="period"></p></div>
+        <button id="links-open" class="solid" aria-haspopup="dialog">기업별 제안 링크</button>
+      </div>
+      <p id="notice" role="alert"></p>
+      <div class="filters">
+        <div class="switch" role="group" aria-label="조회 기간">
+          <button data-days="7" aria-pressed="false">7일</button>
+          <button data-days="30" aria-pressed="true">30일</button>
+          <button data-days="90" aria-pressed="false">90일</button>
+        </div>
+        <select id="product" aria-label="상품"><option value="">전체 상품</option></select>
+        <select id="source" aria-label="기업 구분">
+          <option value="">전체 유입</option>
+          <option value="link">제안 링크</option>
+          <option value="named">직접 입력</option>
+          <option value="anonymous">익명</option>
+        </select>
+        <input type="search" id="search" placeholder="기업명 검색" aria-label="기업명 검색" autocomplete="off" maxlength="80">
+      </div>
+      <section aria-label="활동 요약">
+        <div id="totals" role="group" aria-label="비교할 활동 선택"></div>
+        <div id="comparison">
+          <div><h2 id="comparison-title">상품별 활동</h2><p>위 항목을 눌러 비교하세요.</p></div>
+          <div id="chart"></div>
+        </div>
+        <div id="empty" hidden>
+          <h2 id="empty-title"></h2><p id="empty-info"></p>
+          <button id="reset" hidden>필터 초기화</button>
+        </div>
+      </section>
+      <section class="records" aria-labelledby="records-heading">
+        <div class="row">
+          <h2 id="records-heading">기업과 상품 <span id="count" role="status"></span></h2>
+          <button class="line" id="export">CSV 저장</button>
+        </div>
+        <div class="row sort">
+          <p>같은 기업도 제안 링크와 직접 입력 기록은 따로 표시합니다.</p>
+          <select id="order" aria-label="목록 정렬">
+            <option value="recent">최근 활동순</option>
+            <option value="activity">선택한 활동 많은 순</option>
+          </select>
+        </div>
+        <div class="table-wrap" role="region" aria-label="기업별 활동 목록" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">기업</th><th scope="col">상품</th><th scope="col">최근 활동</th></tr></thead>
+            <tbody id="companies"></tbody>
+          </table>
+        </div>
+        <button id="more" class="line" hidden>더 보기</button>
+      </section>
+      <details>
+        <summary>집계 기준과 주의사항</summary>
+        <p>제안 링크는 링크를 만든 대상 기업을 뜻합니다. 다른 사람이 전달받아 열 수 있어 실제 방문자의 소속을 확인할 수는 없습니다. 직접 입력은 방문자가 회사명을 제공하고 분석에 동의한 경우입니다. 그 밖의 활동은 익명으로 집계합니다.</p>
+        <p>최근 90일의 동작 횟수를 집계합니다. 한 사람이 여러 번 이용하면 중복될 수 있습니다. 메일 초안 열기와 내용 복사만으로 메일 발송이나 계약 여부를 판단할 수 없습니다.</p>
+        <p>소개서와 견적서 항목은 각각 소개서 PDF 다운로드 클릭과 견적서 PDF 생성 횟수입니다. CSV에는 필터에 맞는 일별 집계가 담깁니다.</p>
+      </details>
+    </div>
+  </main>
+  <dialog id="links" aria-labelledby="link-title">
+    <div class="row"><h2 id="link-title">기업별 제안 링크</h2><button id="links-close">닫기</button></div>
+    <p>기업에 보낼 상품 링크를 만드세요. 전달받은 사람이 다른 상품을 살펴보면 그 상품에 활동이 기록됩니다.</p>
+    <form id="create">
+      <label>기업명<input id="org" required maxlength="50" autocomplete="off" placeholder="제안할 기업명"></label>
+      <label>소개할 상품<select id="target" required></select></label>
+      <button class="solid" type="submit">링크 만들기</button>
+    </form>
+    <p id="link-status" role="status"></p>
+    <div id="link-list"></div>
+    <p>링크는 직접 삭제할 때까지 유효합니다. 개인 이름과 연락처는 입력하지 마세요.</p>
+  </dialog>
+</body>
+</html>
