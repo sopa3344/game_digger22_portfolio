@@ -1,0 +1,154 @@
+{
+  "title": "공개 아카이브 화면 흐름",
+  "project": "인천 대학연합 인디게임 전시회",
+  "source_url": "https://incheon-game-expo.vercel.app/",
+  "capture_date": "2026-12-22",
+  "capture_timezone": "Asia/Seoul",
+  "captures": [
+    {
+      "file": "incheon-map.jpg",
+      "step": "작품 탐색",
+      "source_url": "https://incheon-game-expo.vercel.app/",
+      "capture_date": "2026-12-22",
+      "capture_timezone": "Asia/Seoul",
+      "source_file_modified_at": "2026-12-22T23:38:15.703006+09:00",
+      "capture_time_basis": "같은 세션의 공개 페이지 캡처 파일 생성 시각; 원본 파일 수정시각을 보존",
+      "dimensions": [
+        1363,
+        936
+      ],
+      "bytes": 165796,
+      "sha256": "5b43d2db97b9017bf12e2ff2190dbe90ce880978d75ba75d2f492510968bf8b5",
+      "timeline_seconds": [
+        0,
+        6
+      ]
+    },
+    {
+      "file": "incheon-game-detail.jpg",
+      "step": "게임 상세",
+      "source_url": "https://incheon-game-expo.vercel.app/",
+      "capture_date": "2026-12-22",
+      "capture_timezone": "Asia/Seoul",
+      "source_file_modified_at": "2026-12-22T23:38:36.878877+09:00",
+      "capture_time_basis": "같은 세션의 공개 페이지 캡처 파일 생성 시각; 원본 파일 수정시각을 보존",
+      "dimensions": [
+        1363,
+        936
+      ],
+      "bytes": 158877,
+      "sha256": "ffacdf9cfc8a52ed7ac7579f9660332a2cc32c481de0e70aeba9679c44b0e0ed",
+      "timeline_seconds": [
+        5.5,
+        11.5
+      ]
+    },
+    {
+      "file": "incheon-guestbook.jpg",
+      "step": "방명록 기록",
+      "source_url": "https://incheon-game-expo.vercel.app/",
+      "capture_date": "2026-12-22",
+      "capture_timezone": "Asia/Seoul",
+      "source_file_modified_at": "2026-12-22T23:39:16.477312+09:00",
+      "capture_time_basis": "같은 세션의 공개 페이지 캡처 파일 생성 시각; 원본 파일 수정시각을 보존",
+      "dimensions": [
+        1363,
+        936
+      ],
+      "bytes": 157981,
+      "sha256": "f6c98a1d51f7e5a13277257848a46451ee62f804fee70ccc64cff13f271b3f0d",
+      "timeline_seconds": [
+        11,
+        17
+      ]
+    },
+    {
+      "file": "incheon-memory-card.jpg",
+      "step": "기념 카드",
+      "source_url": "https://incheon-game-expo.vercel.app/",
+      "capture_date": "2026-12-22",
+      "capture_timezone": "Asia/Seoul",
+      "source_file_modified_at": "2026-12-22T23:41:33.595410+09:00",
+      "capture_time_basis": "같은 세션의 공개 페이지 캡처 파일 생성 시각; 원본 파일 수정시각을 보존",
+      "dimensions": [
+        1363,
+        936
+      ],
+      "bytes": 127134,
+      "sha256": "e17159ba6c2f5914ba230a53953d477a95d8c0ece26a013277257db8277676d5",
+      "timeline_seconds": [
+        16.5,
+        22.5
+      ]
+    }
+  ],
+  "video": {
+    "file": "incheon-screen-flow.mp4",
+    "width": 1920,
+    "height": 1080,
+    "duration_seconds": 22.5,
+    "fps": 30,
+    "frames": 675,
+    "bytes": 1245422,
+    "codec": "H.264 / libx264",
+    "pixel_format": "yuv420p",
+    "audio": false,
+    "web_optimization": "MP4 moov atom at beginning (+faststart)"
+  },
+  "poster": {
+    "file": "incheon-screen-flow-poster.webp",
+    "source_video_timestamp_seconds": 1,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "bytes": 135408
+  },
+  "captions_file": "incheon-screen-flow.vtt",
+  "editing": {
+    "method": "ffmpeg로 실제 공개 페이지 정지 캡처 4장을 순서대로 편집",
+    "source_image_handling": "1363×936 원본을 자르거나 확대·축소하지 않고 1920×1080 캔버스 (493,72)에 배치; JPEG 원본 4장은 바이트 그대로 복사",
+    "scene_duration_seconds": 6,
+    "transition": {
+      "type": "crossfade",
+      "duration_seconds": 0.5,
+      "intervals": [
+        [
+          5.5,
+          6
+        ],
+        [
+          11,
+          11.5
+        ],
+        [
+          16.5,
+          17
+        ]
+      ]
+    },
+    "overlay": "왼쪽 제목과 4단계 진행 표시. 정지 캡처 4장 · 편집 영상 문구 및 캡처일 상시 노출. 원본 사이트 화면 내부 UI는 변경하지 않음.",
+    "motion": "캡처 간 크로스페이드만 사용. 커서 이동·클릭·스크롤·실시간 작동을 재현하지 않음.",
+    "sound": "음악·음성·효과음 없음",
+    "disclosure": "연속 화면 녹화가 아닌 공개 아카이브 캡처 편집 영상. 지도와 상세의 선택 작품이 서로 다른 캡처 상태이므로 단일 클릭의 연속 기록으로 해석하지 않음."
+  },
+  "privacy_review": "방명록 및 기념 카드에 노출되는 항목은 사용자 장은태의 공개 기록. 개인 연락처 없음. 작품 화면은 공개 전시 작품 소개.",
+  "verification": {
+    "ffmpeg_exit_code": 0,
+    "video_tool_metadata": {
+      "duration_seconds": 22.5,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "has_audio": false
+    },
+    "visual_review_timestamps_seconds": [
+      1,
+      7,
+      13,
+      19
+    ],
+    "original_capture_byte_equality_verified": true
+  },
+  "ffmpeg_version": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+}

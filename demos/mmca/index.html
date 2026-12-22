@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko" data-seed-color-mode="light" data-seed-platform="other">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="기존 고객자문단 모니터링 UI를 가상 전시와 예시 의견으로 살펴보는 포트폴리오 시연본입니다." />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'" />
+    <title>MMCA 고객자문단 모니터링 | 포트폴리오 시연</title>
+    <link rel="stylesheet" href="./assets/app.css" />
+    <link rel="stylesheet" href="./demo.css" />
+  </head>
+  <body>
+    <aside class="portfolio-demo-banner" id="portfolio-demo-note" aria-label="시연 범위 안내">
+      <div class="portfolio-demo-disclosure">
+        <strong>포트폴리오 시연용 · 모든 의견은 예시 데이터</strong>
+        <p>기존 UI에 가상 전시와 의견을 넣었습니다. 입력은 이 브라우저에만 저장됩니다. 실제 개인정보를 입력하지 마세요.</p>
+      </div>
+      <nav class="portfolio-demo-tools" aria-label="시연 바로가기">
+        <a href="./?role=member#write">의견 작성</a>
+        <a href="./?role=admin#overview">담당자 취합</a>
+        <button type="button" id="reset-demo">예시로 초기화</button>
+        <a href="../../projects/mmca.html">사례로 돌아가기</a>
+      </nav>
+      <span class="portfolio-demo-status" id="demo-status" role="status" aria-live="polite"></span>
+    </aside>
+    <div id="root"></div>
+    <noscript>시연 화면을 보려면 JavaScript를 활성화해 주세요. 모든 데이터는 가상 예시이며 외부로 전송하지 않습니다.</noscript>
+    <script src="./demo-store.js"></script>
+    <script type="module" src="./assets/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "source_url": "https://youtu.be/bDvVaeMXGww",
+  "embed_url": "https://www.youtube.com/embed/bDvVaeMXGww?feature=oembed",
+  "video_id": "bDvVaeMXGww",
+  "source_title": "[UNITE SEOUL 2026] MX Master 4 Master Reveal | 30초 리빌 챌린지",
+  "channel": "game_digger22",
+  "channel_url": "https://www.youtube.com/@game_digger22",
+  "duration_seconds": 93,
+  "display_title": "MX Master 4 · 후속 웹 시연본",
+  "display_caption": "현장 게임을 바탕으로 만든 후속 웹 시연본입니다.",
+  "classification_basis": "사용자가 이 대화에서 직접 확인. 현장 Unity 게임과 후속 웹 시연본을 구분.",
+  "original_project_role": "현장 원본 프로젝트의 게임 기획·Unity 개발 역할은 기존 확인된 사용자 설명 유지.",
+  "web_demo_credit_label": "공동 제작 · 영상 설명의 크레딧 기준",
+  "credits_from_description": {
+    "총괄": "game_digger22 (장은태)",
+    "개발": [
+      "김예진",
+      "남현지",
+      "박정현",
+      "박찬용",
+      "정재헌",
+      "주하은"
+    ],
+    "번역": "장경민",
+    "음악": "이재하"
+  },
+  "thumbnail": {
+    "file": "mx4-web-demo-poster.jpg",
+    "source_url": "https://i.ytimg.com/vi/bDvVaeMXGww/hqdefault.jpg",
+    "width": 480,
+    "height": 360,
+    "note": "공개 YouTube oEmbed가 반환한 원본 썸네일. 검은 상하 여백 포함. 원본을 변경하거나 확대한 이미지 아님."
+  },
+  "source_description": "MX Master 4의 기능을 활용해 제품의 디테일을 완성하는\n30초 체험형 웹게임, Master Reveal입니다.\n\n참가자는 MX Master 4의 MagSpeed 스크롤 휠과 엄지 휠로\n화면 속 제품을 자유롭게 회전하고,\nActions Ring에서 영역에 맞는 리빌 모드를 선택합니다.\n\n외장, 햅틱 패널, 바닥면을 제한 시간 안에 완성하고\n점수와 오늘의 TOP 10 순위를 확인할 수 있습니다.\n\n주요 체험 기능\n\n- MagSpeed 스크롤 휠을 활용한 상하 회전\n- 엄지 휠을 활용한 좌우 회전\n- Actions Ring을 활용한 리빌 모드 선택\n- 동작과 UI에 연동되는 햅틱 피드백\n- 30초 점수 경쟁과 TOP 10 랭킹\n- 한국어와 영어 지원\n\nMX 커뮤니티에서는 MX Master 4의 숨은 기능과\n다양한 작업 루틴, 생산성 팁을 만나볼 수 있습니다.\n\nMX 커뮤니티\nhttps://logitech-smartactions.com/\n\n본 게임은 UNITE SEOUL 2026 로지텍 부스 시연을 위해 제작되었습니다.\n\n기획 및 제작\n\n총괄\ngame_digger22 (장은태)\n\n개발\n김예진, 남현지, 박정현, 박찬용, 정재헌, 주하은\n\n번역\n장경민\n\n음악\n이재하\n\nUNITE SEOUL 2026\nhttps://uniteseoul.co.kr/\n\nMX Master 4\nhttps://www.logitech.com/ko-kr/shop/p/mx-master-4\n\n#Logitech #MXMaster4 #MXCommunity\n#MasterReveal #ActionsRing #Haptic\n#UNITESEOUL2026 #로지텍 #웹게임 #게임개발",
+  "editing_status": {
+    "clip_created": false,
+    "reason": "정상 공개 다운로드의 영상 CDN에서 HTTP 403. 우회·쿠키 사용 없이 중단. Library에서 올바른 편집용 원본을 확보하지 못함.",
+    "reviewed_source": "공개 메타데이터와 공식 썸네일 확인. 영상 본편의 프레임/오디오는 직접 검토하지 못했으므로 특정 타임코드 구간을 선정하지 않음."
+  },
+  "excluded_library_video": {
+    "filename": "화면 녹화 중 2026-12-06 163158.mp4",
+    "duration_seconds": 42.8333,
+    "reason": "Video Tool로 0,5,15,23.333,31.667,40초 프레임 확인. Logitech Options+의 MX Master 4 버튼 설정 및 Easy-Switch 화면으로, Master Reveal 게임 플레이가 아님."
+  }
+}

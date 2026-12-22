@@ -1,0 +1,162 @@
+:root {
+  --portfolio-demo-banner-height: 82px;
+}
+
+html {
+  scroll-padding-top: calc(var(--portfolio-demo-banner-height) + 16px);
+}
+
+body {
+  padding-top: var(--portfolio-demo-banner-height);
+}
+
+.portfolio-demo-banner {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 12px 24px;
+  background: #f1ede5;
+  color: #29251f;
+  border-bottom: 1px solid #bcb3a3;
+  box-shadow: 0 2px 8px #0000000a;
+  font-family: "Pretendard Variable", sans-serif;
+  line-height: 1.5;
+}
+
+.portfolio-demo-disclosure {
+  min-width: 0;
+}
+
+.portfolio-demo-disclosure strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.portfolio-demo-disclosure p {
+  margin-top: 2px;
+  color: #625b50;
+  font-size: 12px;
+}
+
+.portfolio-demo-tools {
+  display: flex;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.portfolio-demo-tools a,
+.portfolio-demo-tools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid #bcb3a3;
+  border-radius: 4px;
+  background: #ffffffc9;
+  color: #29251f;
+  font: inherit;
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.portfolio-demo-tools a:hover,
+.portfolio-demo-tools button:hover {
+  background: #fff;
+  border-color: #625b50;
+}
+
+.portfolio-demo-tools a:focus-visible,
+.portfolio-demo-tools button:focus-visible {
+  outline: 2px solid #29251f;
+  outline-offset: 3px;
+}
+
+.portfolio-demo-status:empty {
+  display: none;
+}
+
+.portfolio-demo-status {
+  font-size: 12px;
+}
+
+.review-dialog::before {
+  content: "포트폴리오 시연용 · 모든 의견은 예시 데이터";
+  display: block;
+  padding: 10px 18px;
+  background: #f1ede5;
+  color: #29251f;
+  border-bottom: 1px solid #bcb3a3;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (min-width: 1050px) {
+  .dashboard-sidebar {
+    top: var(--portfolio-demo-banner-height);
+  }
+}
+
+@media (max-width: 1199px) {
+  .portfolio-demo-banner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 16px;
+  }
+}
+
+@media (max-width: 599px) {
+  .portfolio-demo-banner {
+    padding: 9px 12px;
+  }
+
+  .portfolio-demo-disclosure strong {
+    font-size: 12px;
+  }
+
+  .portfolio-demo-disclosure p {
+    font-size: 11px;
+  }
+
+  .portfolio-demo-tools {
+    gap: 4px;
+  }
+
+  .portfolio-demo-tools a,
+  .portfolio-demo-tools button {
+    min-height: 32px;
+    padding: 4px 7px;
+    font-size: 11px;
+  }
+}
+
+@media print {
+  body {
+    padding-top: 0;
+  }
+
+  .portfolio-demo-banner {
+    position: static;
+    display: block;
+    padding: 10px 0;
+    margin-bottom: 16px;
+    background: white;
+    color: black;
+    box-shadow: none;
+  }
+
+  .portfolio-demo-tools,
+  .portfolio-demo-status {
+    display: none;
+  }
+}

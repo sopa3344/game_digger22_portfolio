@@ -20,8 +20,10 @@
   <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css">
   <link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/experience.css">
+  <link rel="stylesheet" href="/case-media.css">
   <script defer src="/script.js"></script>
   <script defer src="/reader.js"></script>
+  <script defer src="/case-media.js"></script>
 </head>
 <body data-page="projects">
   <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -63,6 +65,11 @@
         </div>
       </header>
       <div class="stats"><div><strong>20편</strong><span>현장 전시 게임</span></div><div><strong>1층과 2층</strong><span>INU CUBE 전시 공간</span></div></div>
+      <section class="case-demo" id="demo" aria-labelledby="demo-title">
+        <div class="case-demo-head"><div><span class="case-demo-label">EXHIBITION WEB / SCREEN FLOW</span><h2 id="demo-title">작품을 찾고, 참여 기록을 다시 보는 화면</h2></div><p>공개 아카이브에서 직접 캡처한 네 화면을 연결했습니다. 배치도에서 작품을 고르고, 게임 소개와 방명록, 기념 카드까지 확인할 수 있습니다.</p></div>
+        <figure><div class="demo-player"><video controls playsinline preload="none" poster="/assets/cases/incheon-screen-flow-poster.webp" aria-label="인천 대학연합 전시 아카이브 화면 흐름"><source src="/assets/cases/incheon-screen-flow.mp4" type="video/mp4"><track kind="captions" src="/assets/cases/incheon-screen-flow.vtt" srclang="ko" label="한국어 화면 설명"><a href="/assets/cases/incheon-screen-flow.mp4">화면 흐름 영상 열기</a></video></div><figcaption>2026.12.22 공개 아카이브 캡처 4장을 편집한 22.5초 무음 영상입니다. 실제 조작을 연속 녹화한 영상과 구분해 표시했습니다. 방명록은 장은태 본인의 공개 기록을 사용했습니다.</figcaption></figure>
+        <ol class="demo-steps"><li><span>01 작품 탐색</span>배치도에서 게임 아이콘 선택</li><li><span>02 게임 상세</span>작품 소개와 전시 위치 확인</li><li><span>03 방명록 기록</span>참여자가 남긴 메시지 조회</li><li><span>04 기념 카드</span>아바타와 참여 기록 다시 보기</li></ol>
+      </section>
       <div class="narrative">
         <div class="case-rail">
           <nav class="chapter-links" aria-label="프로젝트 목차"><a href="#problem"><span>01</span>문제 발견</a><a href="#process"><span>02</span>해결 과정</a><a href="#results"><span>03</span>실제 성과</a><div class="read-line" aria-hidden="true"></div></nav>
@@ -70,8 +77,8 @@
         </div>
         <div class="chapters"><section class="step" id="problem"><h2><span>01</span> 문제 발견</h2><div><p>개발팀은 처음 만나는 관람객에게 자기 게임을 소개해야 했습니다. 관람객은 게임을 고르고 나면 어느 부스로 가야 할지 알아야 했습니다. 작품 목록과 배치도를 같은 화면에서 보여주기로 했습니다.</p></div><figure class="material result-material" data-step="0"><div class="reading-fact"><strong>20편</strong><span>INU CUBE 두 층에 전시한 게임</span></div><figcaption>관람객이 게임을 고르면 그 자리에서 부스 위치까지 알 수 있어야 했습니다.</figcaption></figure></section>
 <section class="step" id="process"><h2><span>02</span> 해결 과정</h2><div><h3>전시장 유리창을 보고 떠올린 화면</h3><p>인천대학교 INU CUBE의 네모난 유리창을 보고 윈도우 98 바탕화면을 떠올렸습니다. 배치도의 부스 자리마다 게임 아이콘을 놓았습니다. 아이콘을 누르면 바로 게임 소개가 열립니다.</p>
-<h3>방명록에 글을 쓰면 나타나는 아바타</h3><p>관람객이 QR 코드를 찍고 방명록에 글을 남기면 대형 화면에 그 사람의 아바타가 나타납니다. 전시팀을 위한 참가 안내와 규정, 프레스 키트도 같은 사이트에 모았습니다.</p></div><figure class="material diagram-material" data-step="1"><ol class="sequence"><li><span aria-hidden="true">01</span>부스 배치도</li><li><span aria-hidden="true">02</span>아이콘 선택</li><li><span aria-hidden="true">03</span>게임 소개</li></ol><figcaption>윈도우 98 바탕화면을 본떠 실제 부스 자리에 게임 아이콘을 놓았습니다.</figcaption></figure></section>
-<section class="step" id="results"><h2><span>03</span> 실제 성과</h2><div><p>게임허들러즈의 첫 자체 전시를 인천대학교 송도캠퍼스에서 열었습니다. 행사가 끝난 뒤에도 웹사이트에서 게임 20편의 소개와 현장 기록을 함께 볼 수 있습니다.</p></div><figure class="material diagram-material" data-step="2"><ol class="sequence"><li><span aria-hidden="true">01</span>QR 스캔</li><li><span aria-hidden="true">02</span>방명록 작성</li><li><span aria-hidden="true">03</span>아바타 등장</li></ol><figcaption>대형 화면에 관람객의 아바타가 나타났습니다. 전시가 끝난 뒤에는 게임 소개와 현장 기록을 웹에 남겼습니다.</figcaption></figure></section>
+<h3>방명록에 글을 쓰면 나타나는 아바타</h3><p>관람객이 QR 코드를 찍고 방명록에 글을 남기면 대형 화면에 그 사람의 아바타가 나타납니다. 전시팀을 위한 참가 안내와 규정, 프레스 키트도 같은 사이트에 모았습니다.</p></div><figure class="material photo-material" data-step="1"><button type="button" class="view-photo screen-photo" aria-haspopup="dialog" aria-label="배치도 위에 열린 게임 상세 화면 확대"><img src="/assets/cases/incheon-game-detail.jpg" alt="실제 전시 배치도에서 Project Gun and Dagger 게임 소개 창을 연 화면" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button><figcaption>실제 부스 자리에 놓인 아이콘을 선택하면 같은 화면에서 게임 소개가 열립니다.</figcaption></figure></section>
+<section class="step" id="results"><h2><span>03</span> 실제 성과</h2><div><p>게임허들러즈의 첫 자체 전시를 인천대학교 송도캠퍼스에서 열었습니다. 행사가 끝난 뒤에도 웹사이트에서 게임 20편의 소개와 현장 기록을 함께 볼 수 있습니다.</p></div><figure class="material photo-material" data-step="2"><button type="button" class="view-photo screen-photo" aria-haspopup="dialog" aria-label="방명록 기념 카드 화면 확대"><img src="/assets/cases/incheon-memory-card.jpg" alt="장은태가 남긴 방명록 메시지와 아바타를 담은 기념 카드" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button><figcaption>행사 이후에는 방명록 메시지와 아바타를 기념 카드로 다시 볼 수 있습니다. 현재 공개된 아카이브의 실제 화면입니다.</figcaption></figure></section>
 </div></div>
       <div class="related"><span>이어지는 프로젝트</span><a href="/projects/beaver.html">비버롹스 2026 <svg class="icon " viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
     </article>

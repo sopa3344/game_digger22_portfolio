@@ -305,6 +305,8 @@ if (compose) {
     const when = document.querySelector('#when').value.trim();
     const budget = document.querySelector('#budget').value.trim();
     const company = document.querySelector('#company')?.value.trim() || '';
+    const contactName = document.querySelector('#contact-name')?.value.trim() || '';
+    const replyEmail = document.querySelector('#reply-email')?.value.trim() || '';
     const project = document.querySelector('#project').value.trim();
     const quote = estimate.current();
     const requested = quote?.services || service.value || '프로젝트 상담';
@@ -316,6 +318,8 @@ if (compose) {
       ...(quote ? ['', ...quote.lines, '예상 시작가  ' + quote.formatted + ' (세금과 실비 별도)', ''] : []),
       ...(quote?.schedule ? ['안내받은 제작 기간  ' + quote.schedule] : []),
       ...(company ? ['기업명  ' + company] : []),
+      ...(contactName ? ['회신받을 이름  ' + contactName] : []),
+      ...(replyEmail ? ['회신 이메일  ' + replyEmail] : []),
       '희망 일정  ' + (when || '협의 가능'), '희망 예산  ' + (budget || '협의 가능'),
       '', project || (quote?.pack ? '위 패키지로 진행할 수 있는 일정과 최종 견적을 알려주세요.' : '구체적인 작업 범위와 진행 방식을 함께 논의하고 싶습니다.'), '', '감사합니다.'
     ].join('\r\n');
@@ -395,7 +399,12 @@ if (compose) {
     });
   }
   const estimate = initEstimate(syncMail);
+  window.getPortfolioInquiryContext = () => ({
+    selections: [...document.querySelectorAll('#estimate input[data-price]:checked')].map(input => input.value),
+    reference: ref ? {id: selected, title: ref[0], url: 'https://game-digger22-portfolio.vercel.app/projects/' + selected + '.html'} : null
+  });
   document.addEventListener('packagechosen', event => {
+    if (window.gdInquiryLocked) return;
     if (ref) {
       ref = null;
       compose.querySelector('.reference').hidden = true;
@@ -408,6 +417,7 @@ if (compose) {
   });
 
   compose.hidden = false;
+  compose.addEventListener('reset', () => queueMicrotask(syncMail));
   addrCopy.hidden = false;
   compose.querySelectorAll('select, input, textarea:not([readonly])').forEach(field => {
     field.addEventListener('input', syncMail);

@@ -141,6 +141,7 @@
   }
   function signedOut(message='',retry=false) {
     generation++;
+    window.diggerInquiries.clear();
     rows = []; links = []; groups = []; filtered = []; lastLoad = '';
     if ($('links').open) $('links').close();
     $('dashboard').hidden = $('tools').hidden = $('loading').hidden = true;
@@ -176,6 +177,7 @@
       render(); renderLinks();
       $('gate').hidden = $('loading').hidden = true;
       $('dashboard').hidden = $('tools').hidden = false;
+      window.diggerInquiries.connect(()=>signedOut('다시 로그인해 주세요.'));
       if (!wasOpen) $('title').focus();
     } catch (error) {
       if (id !== generation) return;

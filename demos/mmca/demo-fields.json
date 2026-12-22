@@ -1,0 +1,50 @@
+[
+  {
+    "id": "facility",
+    "name": "시설",
+    "description": "시연용 휴게 공간과 시설 안내",
+    "department": "시연 시설팀",
+    "checks": [
+      [
+        "rest",
+        "휴게 공간"
+      ],
+      [
+        "sign",
+        "시설 안내 표지"
+      ]
+    ]
+  },
+  {
+    "id": "guide",
+    "name": "안내",
+    "description": "시연용 관람 정보와 현장 안내",
+    "department": "시연 안내팀",
+    "checks": [
+      [
+        "info",
+        "관람 정보"
+      ],
+      [
+        "reception",
+        "현장 안내"
+      ]
+    ]
+  },
+  {
+    "id": "accessibility",
+    "name": "접근성",
+    "description": "시연용 이동 경로와 정보 접근",
+    "department": "시연 접근성팀",
+    "checks": [
+      [
+        "route",
+        "이동 경로"
+      ],
+      [
+        "text",
+        "정보 가독성"
+      ]
+    ]
+  }
+]

@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
-  <title>관심 상품 분석 | game_digger22</title>
+  <title>문의와 관심 상품 | game_digger22</title>
   <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css">
   <link rel="stylesheet" href="/admin.css">
   <script defer src="/admin-api.js"></script>
+  <script defer src="/admin-inquiries.js"></script>
   <script defer src="/admin.js"></script>
 </head>
 <body>
@@ -23,7 +24,7 @@
     <p id="loading" role="status">접속 권한을 확인하고 있습니다.</p>
     <section id="gate" hidden aria-labelledby="gate-title">
       <h1 id="gate-title">관리자 로그인</h1>
-      <p>기업별로 어떤 상품을 보고 견적을 확인했는지 살펴보세요.</p>
+      <p>접수된 문의를 확인하고 기업별 관심 상품을 살펴보세요.</p>
       <form id="login">
         <label for="key">관리자 접속 코드</label>
         <input id="key" type="password" required autocomplete="current-password" spellcheck="false" autocapitalize="off" aria-describedby="login-message">
@@ -32,13 +33,34 @@
       </form>
       <button id="retry" class="line" hidden>연결 다시 시도</button>
       <button id="logout-retry" class="line" hidden>로그아웃 다시 시도</button>
-      <aside><a href="https://supabase.com/dashboard/project/pcpvfwmsrorquiidzyeu/integrations/vault/secrets" target="_blank" rel="noopener noreferrer">관리 코드 확인</a>
-        <p>Supabase Vault에서 <b>portfolio_admin</b> 값을 복사해 주세요. 로그인은 8시간 동안 유지됩니다.</p>
+      <aside><p>발급받은 관리자 접속 코드를 입력해 주세요. 로그인은 8시간 동안 유지됩니다.</p>
       </aside>
     </section>
     <div id="dashboard" hidden>
+      <section id="inquiries" aria-labelledby="inquiry-title">
+        <div class="hero inquiry-heading">
+          <div><h1 tabindex="-1" id="title">문의와 관심 상품</h1><p>사이트에서 실제 접수된 문의를 확인하고 처리 상태를 기록하세요.</p></div>
+        </div>
+        <div class="row">
+          <h2 id="inquiry-title">접수된 문의 <span id="inquiry-count"></span></h2>
+          <div class="inquiry-controls">
+            <select id="inquiry-filter" aria-label="문의 상태">
+              <option value="">전체 상태</option>
+              <option value="new">신규</option>
+              <option value="reviewing">검토 중</option>
+              <option value="contacted">연락 완료</option>
+              <option value="closed">종료</option>
+            </select>
+            <button id="inquiry-refresh" class="line">문의 새로고침</button>
+          </div>
+        </div>
+        <p class="inquiry-note">문의 내용은 접수일부터 90일 동안 조회할 수 있으며, 보관기간이 지난 내용은 정기적으로 삭제됩니다. 목록의 상태 변경만으로 답장이 발송되지는 않습니다.</p>
+        <p id="inquiry-notice" role="status" aria-live="polite"></p>
+        <div id="inquiry-list"></div>
+        <button id="inquiry-more" class="line" hidden>문의 더 보기</button>
+      </section>
       <div class="hero">
-        <div><h1 tabindex="-1" id="title">기업별 관심 상품</h1><p id="period"></p></div>
+        <div><h2>기업별 관심 상품</h2><p id="period"></p></div>
         <button id="links-open" class="solid" aria-haspopup="dialog">기업별 제안 링크</button>
       </div>
       <p id="notice" role="alert"></p>
@@ -107,6 +129,25 @@
     <p id="link-status" role="status"></p>
     <div id="link-list"></div>
     <p>링크는 직접 삭제할 때까지 유효합니다. 개인 이름과 연락처는 입력하지 마세요.</p>
+  </dialog>
+  <dialog id="inquiry-detail" aria-labelledby="inquiry-detail-title">
+    <div class="row"><h2 id="inquiry-detail-title">문의 상세</h2><button id="inquiry-close">닫기</button></div>
+    <p id="inquiry-detail-notice" role="status" aria-live="polite"></p>
+    <div id="inquiry-detail-body"></div>
+    <div id="inquiry-detail-actions" hidden>
+      <label for="inquiry-state">처리 상태</label>
+      <div class="inquiry-controls">
+        <select id="inquiry-state">
+          <option value="new">신규</option>
+          <option value="reviewing">검토 중</option>
+          <option value="contacted">연락 완료</option>
+          <option value="closed">종료</option>
+        </select>
+        <button id="inquiry-save" class="solid">상태 저장</button>
+        <button id="inquiry-delete" class="line danger">문의 삭제</button>
+      </div>
+      <p>삭제하면 이름·이메일·문의 본문 등 접수 내용을 복구할 수 없습니다.</p>
+    </div>
   </dialog>
 </body>
 </html>
