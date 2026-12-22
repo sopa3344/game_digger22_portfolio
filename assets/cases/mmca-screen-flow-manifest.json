@@ -1,0 +1,162 @@
+{
+  "title": "MMCA 의견 수집과 검토",
+  "always_visible_disclosure": "기존 UI · 예시 데이터 · 정지 캡처 편집",
+  "source_url": "https://game-digger22-portfolio.vercel.app/demos/mmca/",
+  "existing_ui_source_url": "https://museum-panel-preview.vercel.app/",
+  "data_classification": "공개 포트폴리오 로컬 시연 UI의 가상 전시·의견·작성자·부서 데이터. 실제 관람객 기록과 운영 실적이 아님.",
+  "capture_dates": [
+    "2026-12-22",
+    "2026-12-23"
+  ],
+  "capture_timezone": "Asia/Seoul",
+  "capture_time_basis": "제공된 캡처 파일의 수정시각을 Asia/Seoul로 변환해 기록. 앞의 두 파일은 12월 22일 23:59, 뒤의 두 파일은 12월 23일 00:00으로 자정을 걸침.",
+  "captures": [
+    {
+      "file": "mmca-opinion-fields.jpg",
+      "source_file_modified_at": "2026-12-22T23:59:43.462102+09:00",
+      "bytes": 67227,
+      "sha256": "249d802454b2c32c64dcf059eb957305b824e5977a343e1e7f9707461161158e",
+      "step": "의견 작성",
+      "source_url": "https://game-digger22-portfolio.vercel.app/demos/mmca/",
+      "capture_date": "2026-12-22",
+      "capture_timezone": "Asia/Seoul",
+      "dimensions": [
+        1348,
+        926
+      ],
+      "timeline_seconds": [
+        0,
+        6
+      ]
+    },
+    {
+      "file": "mmca-before-submit.jpg",
+      "source_file_modified_at": "2026-12-22T23:59:50.990041+09:00",
+      "bytes": 62262,
+      "sha256": "0ebece056896b38b7ced2cd866f247a586e32857ec18f36ae2f97c47617ae040",
+      "step": "제출 전 확인",
+      "source_url": "https://game-digger22-portfolio.vercel.app/demos/mmca/",
+      "capture_date": "2026-12-22",
+      "capture_timezone": "Asia/Seoul",
+      "dimensions": [
+        1348,
+        926
+      ],
+      "timeline_seconds": [
+        5.5,
+        11.5
+      ]
+    },
+    {
+      "file": "mmca-opinion-list.jpg",
+      "source_file_modified_at": "2026-12-23T00:00:42.861592+09:00",
+      "bytes": 103497,
+      "sha256": "45b2d82faebd3b2951687b59c80e3c4dd76f39ccd5572fe6c27bbe82f17cf125",
+      "step": "의견 목록",
+      "source_url": "https://game-digger22-portfolio.vercel.app/demos/mmca/",
+      "capture_date": "2026-12-23",
+      "capture_timezone": "Asia/Seoul",
+      "dimensions": [
+        1348,
+        926
+      ],
+      "timeline_seconds": [
+        11,
+        17
+      ]
+    },
+    {
+      "file": "mmca-review-detail.jpg",
+      "source_file_modified_at": "2026-12-23T00:00:24.029751+09:00",
+      "bytes": 81584,
+      "sha256": "9c6260c043340772a386763a5bcaf169617e7fdef0e45aa212bb090b294b31e4",
+      "step": "검토 상태",
+      "source_url": "https://game-digger22-portfolio.vercel.app/demos/mmca/",
+      "capture_date": "2026-12-23",
+      "capture_timezone": "Asia/Seoul",
+      "dimensions": [
+        1348,
+        926
+      ],
+      "timeline_seconds": [
+        16.5,
+        22.5
+      ]
+    }
+  ],
+  "video": {
+    "file": "mmca-screen-flow.mp4",
+    "width": 1920,
+    "height": 1080,
+    "duration_seconds": 22.5,
+    "fps": 30,
+    "frames": 675,
+    "bytes": 1192142,
+    "codec": "H.264 / libx264",
+    "pixel_format": "yuv420p",
+    "audio": false,
+    "web_optimization": "MP4 moov atom at beginning (+faststart)"
+  },
+  "poster": {
+    "file": "mmca-screen-flow-poster.webp",
+    "source_video_timestamp_seconds": 1,
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "bytes": 75010
+  },
+  "captions_file": "mmca-screen-flow.vtt",
+  "editing": {
+    "method": "실제 공개용 시연 UI의 정지 캡처 4장을 ffmpeg로 순서 편집",
+    "source_image_handling": "1348×926 원본을 자르거나 확대·축소하지 않고 1920×1080 캔버스 (500,77)에 배치. 원본 JPEG 4장은 바이트 그대로 복사.",
+    "scene_duration_seconds": 6,
+    "transition": {
+      "type": "crossfade",
+      "duration_seconds": 0.5,
+      "intervals": [
+        [
+          5.5,
+          6
+        ],
+        [
+          11,
+          11.5
+        ],
+        [
+          16.5,
+          17
+        ]
+      ]
+    },
+    "overlay": "왼쪽에 제목·단계 표시. 하단에 기존 UI · 예시 데이터 · 정지 캡처 편집을 영상 전체에 고정. 시연 페이지 주소도 표시.",
+    "motion": "캡처 간 크로스페이드만 사용. 클릭·스크롤·커서 이동을 새로 만들지 않음.",
+    "sound": "음악·음성·효과음 없음",
+    "performance_claims": "화면의 건수, 날짜, 상태는 예시 데이터임. 실제 운영 성과나 실시간 연속 녹화로 표기하지 않음."
+  },
+  "privacy_review": "시연 작성자/예시 작성자와 가상의 시설·안내·접근성 부서만 표시. 개인 이메일·전화번호·실제 관람객 기록 없음.",
+  "verification": {
+    "ffmpeg_exit_code": 0,
+    "video_tool_metadata": {
+      "duration_seconds": 22.5,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "has_audio": false
+    },
+    "visual_review_timestamps_seconds": [
+      1,
+      7,
+      13,
+      19
+    ],
+    "original_capture_byte_equality_verified": true,
+    "workflow_checks_reported_by_capturing_agent": [
+      "의견 작성 및 제출 성공",
+      "검토 상태 저장 성공",
+      "전시 B의 별도 예시 2건 조회 확인"
+    ],
+    "workflow_check_note": "위 동작 결과는 캡처 담당 root가 보고한 UI 검증이며 영상 편집 담당은 완성 영상과 캡처 내용만 직접 검토함."
+  },
+  "ffmpeg_version": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+}
